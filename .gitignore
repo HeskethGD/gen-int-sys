@@ -11,3 +11,5 @@ __marimo__/
 latex/build/
 *.synctex.gz
 dist/
+
+notes/
