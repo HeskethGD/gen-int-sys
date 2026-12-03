@@ -2,9 +2,9 @@
 
 Manuscript and computational companion by Graham Hesketh.
 
-The paper develops a scalar-equation-first construction within a Kummer-type family of canonical Hamiltonian systems. It covers modal-power reduction, reconstruction of individual modes, logarithmic and rational generating equations, and examples based on Lambert W and modular lambda functions. The supplementary document develops the total-modal-phase formulation, an inverse spherical Bessel example, direct verification of reconstruction, and higher-degree scalar examples including incomplete-beta inversion.
+The paper develops a scalar-equation-first construction within a Kummer-type family of canonical Hamiltonian systems. It covers modal-power reduction, reconstruction of individual modes, logarithmic and rational generating equations, and examples based on Lambert W and modular lambda functions. The supplementary document develops the total-modal-phase formulation, an inverse spherical Bessel example, direct verification of reconstruction, and higher-degree scalar examples including incomplete-beta inversion, and a three-wave example with Lambert-W powers, sigma/BA mode solutions and a rational change of time.
 
-The computational companion consists of nine self-contained Marimo notebooks supporting the main paper and supplementary material, with executed HTML walkthroughs and symbolic and numerical tests. Further revision experiments are listed separately in the notebook guide.
+The computational companion consists of ten self-contained Marimo notebooks supporting the main paper and supplementary material, with executed HTML walkthroughs and symbolic and numerical tests.
 
 ## Contents
 
@@ -13,7 +13,7 @@ The computational companion consists of nine self-contained Marimo notebooks sup
 - `latex/references.bib`: bibliography.
 - `latex/figures/`: manuscript figures.
 - `supplementary/main.tex`, `supplementary/main.pdf`: independently buildable supplementary source and PDF, with its own bibliography and figures; see the [supplement guide](supplementary/README.md).
-- `code/`: self-contained Marimo notebooks and revision experiments; see the [notebook guide](code/README.md).
+- `code/`: self-contained Marimo notebooks; see the [notebook guide](code/README.md).
 - `code/exports/`: executed HTML walkthroughs readable without Python.
 - `tests/`: symbolic identities, exact examples, branch checks and independent numerical validation; see [verification scope](tests/README.md).
 - `requirements.txt`, `requirements-lock.txt`, `environment.json`: direct dependencies, the installed-package snapshot and tested environment.

@@ -7,7 +7,7 @@ python -m pytest -q
 python -m marimo check code/*.py
 ```
 
-The tests execute the original eight notebooks as well as checking their mathematical functions. The added notebook 09 has the focused checks described below; its complete execution is also verified through the HTML export. The notebook structure check is a separate command.
+The tests execute the original eight notebooks as well as checking their mathematical functions. Notebooks 09 and 10 have the focused checks described below; their complete execution is also verified through the HTML exports. The notebook structure check is a separate command.
 
 ## Framework checks
 
@@ -30,6 +30,8 @@ The squared-time Lambert-W example checks the rational one-mode equations agains
 The example-notebook checks also require recognised display-math elements and bracket delimiters in source.
 
 `test_cubic_carlson_modes.py` checks the Lambert-W/elliptic example in Section 6.1 and notebook 09. It verifies the Hamiltonian derivatives, rational selected-level equations, rho/gamma normalization, symbolic conserved power difference, scalar clock, and reconstruction differentials. A 65-digit calculation differentiates all four explicit mode formulas and the Carlson primitive for two invariant choices. The numerical tests compare with the full Hamilton equations over intervals ending at z=10 and z=45 for both choices. The manuscript figure uses `cubic_paper_figure(cubic_validation())`, with black lines, distinct line styles and open markers.
+
+`test_three_wave_lambert_ba.py` checks notebook 10 and Supplementary Section S4. It verifies the original Hamiltonian derivatives, the Lambert power law, the elliptic curve, all six mode formulas, and their agreement with the full Hamiltonian integration. Independent 60-digit checks compare Carlson RJ, Legendre and sigma formulas, differentiate the BA solutions directly, and verify the rational clock and the BA lattice sum for two parameter choices. A separate integration of the quadratic three-wave system checks the reparameterised trajectory and its conserved quantities.
 
 ## Numerical settings and limits
 

@@ -24,6 +24,7 @@
 \maketitle
 
 This document develops the total-modal-phase construction and its inverse-spherical-Bessel example, gives a direct differential-equation verification of reconstruction, and describes higher-degree scalar curves, the $N$-extended Euler system and a Fermat family with incomplete-beta inversion.
+A three-pair example also combines Lambert--$W$ modal powers with third-kind elliptic reconstruction, sigma-ratio mode solutions and a rational time change to the quadratic three-wave equations.
 We use the notation and local branch conventions of the main paper.
 Sections, equations and figures prefixed by S belong to this supplement; other numbered references refer to the main paper.
 
@@ -494,6 +495,208 @@ where $B_s(a,b)=\int_0^s t^{a-1}(1-t)^{b-1}\,dt$ is the unregularized incomplete
 For $m\ge1$, the scalar polynomial has repeated roots, so its high degree does not represent a generic higher-genus curve. Removing its square factor by $Y=\rho'/D(\rho)^m$ gives $Y^2=D(\rho)$, whose smooth compactification has genus $\lfloor(n-1)/2\rfloor$. The same normalization applies to the rational scalar relation for $m<0$. Thus this is a degenerate algebraic scalar family with an incomplete-beta parametrisation; its normalized scalar curve is distinct from the full Fermat curve, whose genus is $(n-1)(n-2)/2$.
 
 
+\clearpage
+\section{Lambert--\texorpdfstring{$W$}{W} powers and Baker--Akhiezer three-wave modes}
+\label{sec:three-wave-lambert-ba}
+
+This example develops the rational generating-equation construction of Section~6 of the main paper for three canonical mode pairs. The modal powers are explicit in Lambert $W$, while the individual modes admit equivalent third-kind elliptic-integral and Weierstrass sigma-ratio expressions. A rational change of the independent variable gives the quadratic three-wave system. All expressions are local on compatible branches, with nonzero displayed denominators and a nonsingular reconstruction curve.
+
+\subsection{Hamiltonian, rational equations and Lambert powers}
+
+Take $N=3$, $\beta_j=1$, $x_j=u_jv_j$ and a real constant $\kappa>0$. Choose
+\begin{equation}
+ F=\frac{x_1}{1+x_2},\qquad P=\kappa F,\qquad
+ Q=F\sqrt{1+4\kappa^2x_1x_2x_3}.
+ \label{eq:ba-F-P-Q}
+\end{equation}
+These functions satisfy $Q^2-4P^2x_1x_2x_3=F^2$. The Hamiltonian is
+\begin{equation}
+ H=\frac{u_1v_1}{1+u_2v_2}
+ \left[\kappa(u_1u_2u_3+v_1v_2v_3)
+       -\sqrt{1+4\kappa^2u_1u_2u_3v_1v_2v_3}\right].
+ \label{eq:ba-H}
+\end{equation}
+Differentiate this expression before imposing $H=0$. Where $F\ne0$, its zero-energy relation implies $\kappa(u_1u_2u_3-v_1v_2v_3)=\pm1$. We select the positive component, with initially positive real modes and the positive square-root branch:
+\begin{equation}
+ \kappa(u_1u_2u_3-v_1v_2v_3)=1.
+ \label{eq:ba-component}
+\end{equation}
+On this component Hamilton's equations reduce to the rational system
+\begin{align}
+ u_1'&=-\frac{u_1v_1v_2v_3}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)}, &
+ u_2'&=-\frac{u_1v_1^2v_3}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)},\notag\\
+ u_3'&=-\frac{u_1v_1^2v_2}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)}, &
+ v_1'&=-\frac{u_1u_2u_3v_1}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)},\notag\\
+ v_2'&=-\frac{u_1^2u_3v_1}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)}, &
+ v_3'&=-\frac{u_1^2u_2v_1}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)}.
+ \label{eq:ba-rational-modes}
+\end{align}
+Here prime denotes $d/dz$. The modal powers satisfy $x_j'=-F$, giving the two independent Manley--Rowe power differences. In the canonical notation,
+\begin{equation}
+ \rho=-\frac{x_1+x_2+x_3}{3},\qquad
+ x_j=\gamma_j-\rho,\qquad \sum_{j=1}^3\gamma_j=0,\qquad
+ \rho'=\frac{\gamma_1-\rho}{1+\gamma_2-\rho}.
+ \label{eq:ba-rho}
+\end{equation}
+Write $C=1+\gamma_2-\gamma_1$. For $C\ne0$, separation and inversion give
+\begin{align}
+ (\rho-\rho_0)-C\log\frac{\gamma_1-\rho}{\gamma_1-\rho_0}&=z,\notag\\
+ \rho(z)&=\gamma_1-CW\!\left[
+ \frac{\gamma_1-\rho_0}{C}
+ \exp\!\left(\frac{\gamma_1-\rho_0-z}{C}\right)\right],
+ \label{eq:ba-lambert-rho}
+\end{align}
+where $\rho(0)=\rho_0$ and $W$ is the Lambert function, with its local branch fixed by the initial condition. For $C=0$, the regular scalar equation is simply $\rho'=1$. As elsewhere in the main paper, the rational generating equation describes the selected energy component, not all energies of the fixed Hamiltonian.
+
+\subsection{Third-kind reconstruction and Carlson's \texorpdfstring{$R_J$}{RJ}}
+
+Define
+\begin{equation}
+ Y(\rho)^2=1+4\kappa^2\prod_{j=1}^3(\gamma_j-\rho),\qquad
+ \frac{d\chi_j}{d\rho}=\frac{1}{2(\gamma_j-\rho)Y(\rho)},\qquad
+ \chi_j(\rho_0)=0.
+ \label{eq:ba-phase-differential}
+\end{equation}
+The reconstruction differential follows from $P=\kappa F$: the transverse derivatives of $F$ cancel from the phase equation. Consequently all six modes are
+\begin{align}
+ u_j(z)&=u_j(0)\sqrt{\frac{\gamma_j-\rho(z)}{\gamma_j-\rho_0}}
+             e^{\chi_j(\rho(z))},\notag\\
+ v_j(z)&=v_j(0)\sqrt{\frac{\gamma_j-\rho(z)}{\gamma_j-\rho_0}}
+             e^{-\chi_j(\rho(z))},\qquad j=1,2,3.
+ \label{eq:ba-phase-modes}
+\end{align}
+Compatible initial data satisfy
+\begin{equation}
+ u_j(0)v_j(0)=\gamma_j-\rho_0,\qquad
+ \prod_j u_j(0)=\frac{Y(\rho_0)+1}{2\kappa},\qquad
+ \prod_j v_j(0)=\frac{Y(\rho_0)-1}{2\kappa}.
+ \label{eq:ba-initial-data}
+\end{equation}
+Set
+\begin{equation}
+ g_2=-4\sum_{j<k}\gamma_j\gamma_k,\qquad
+ g_3=-4\gamma_1\gamma_2\gamma_3-\kappa^{-2}.
+ \label{eq:ba-invariants}
+\end{equation}
+Then $Y^2/\kappa^2=4(-\rho)^3-g_2(-\rho)-g_3$. Let $e_1,e_2,e_3$ be the roots of $4X^3-g_2X-g_3$, assumed distinct. In a real chart where $-\rho>e_1>e_2>e_3$, with all modal powers positive,
+\begin{align}
+ \mathcal J_j(\rho)&=\frac{1}{6\kappa}
+ R_J(-\rho-e_1,-\rho-e_2,-\rho-e_3,\gamma_j-\rho),\notag\\
+ \chi_j(\rho)&=\mathcal J_j(\rho)-\mathcal J_j(\rho_0).
+ \label{eq:ba-RJ}
+\end{align}
+We use Carlson's convention \cite{dlmfSymmetricEllipticIntegrals}
+\begin{equation}
+ R_J(a,b,c,p)=\frac32\int_0^\infty
+ \frac{dt}{(t+p)\sqrt{(t+a)(t+b)(t+c)}},\qquad a,b,c,p>0.
+\end{equation}
+Differentiating \eqref{eq:ba-RJ} recovers \eqref{eq:ba-phase-differential}. Thus the reconstruction is evaluated in standard third-kind elliptic integrals at arguments determined by Lambert $W$. Although the individual phase differentials are of the third kind, the product constraints give the elementary sum
+\begin{equation}
+ e^{2\sum_j\chi_j(\rho)}=
+ \frac{(Y(\rho)+1)/(Y(\rho)-1)}
+      {(Y(\rho_0)+1)/(Y(\rho_0)-1)}.
+\end{equation}
+
+\subsection{Sigma ratios and the three Baker--Akhiezer points}
+
+Uniformise the curve using an elliptic argument $\xi$ with
+\begin{equation}
+ \wp(\xi)=-\rho,\qquad \wp'(\xi)=\frac{Y(\rho)}{\kappa},\qquad
+ \frac{d\xi}{d\rho}=-\frac{\kappa}{Y(\rho)}.
+ \label{eq:ba-uniformisation}
+\end{equation}
+All Weierstrass functions in this section have invariants \eqref{eq:ba-invariants}. In the real chart above, the sign is fixed by
+\begin{equation}
+ \xi=-R_F(-\rho-e_1,-\rho-e_2,-\rho-e_3).
+\end{equation}
+Choose points $a_j$ satisfying
+\begin{equation}
+ \wp(a_j)=-\gamma_j,\qquad \wp'(a_j)=\frac1\kappa,
+ \label{eq:ba-points}
+\end{equation}
+and define the genus-one Baker--Akhiezer factor
+\begin{equation}
+ \Psi(\xi,a)=\frac{\sigma(\xi+a)}{\sigma(\xi)\sigma(a)}e^{-\zeta(a)\xi}.
+ \label{eq:ba-Psi}
+\end{equation}
+The zeta addition formula \cite{whittakerCourseModernAnalysis2021} gives
+\begin{equation}
+ \partial_\xi\log\Psi(\xi,a_j)
+ =\frac{\wp'(\xi)-1/\kappa}{2[\wp(\xi)+\gamma_j]}.
+ \label{eq:ba-log-derivative}
+\end{equation}
+Combining \eqref{eq:ba-uniformisation} and \eqref{eq:ba-phase-differential} shows that the square-root power factor in \eqref{eq:ba-phase-modes} completes an individual BA factor. With $\xi_0=\xi(0)$,
+\begin{equation}
+ u_j(z)=u_j(0)\frac{\Psi(\xi(z),a_j)}{\Psi(\xi_0,a_j)},\qquad
+ v_j(z)=v_j(0)\frac{\Psi(\xi(z),-a_j)}{\Psi(\xi_0,-a_j)}.
+ \label{eq:ba-sigma-modes}
+\end{equation}
+For example,
+\begin{equation}
+ \frac{u_j(z)}{u_j(0)}=
+ \frac{\sigma(\xi(z)+a_j)\sigma(\xi_0)}
+      {\sigma(\xi(z))\sigma(\xi_0+a_j)}
+ e^{-\zeta(a_j)[\xi(z)-\xi_0]}.
+\end{equation}
+In particular, the exponential of the Carlson contribution is the normalised ratio
+\begin{equation}
+ e^{2\chi_j(\rho)}=
+ \frac{\Psi(\xi,a_j)/\Psi(\xi,-a_j)}
+      {\Psi(\xi_0,a_j)/\Psi(\xi_0,-a_j)}.
+ \label{eq:ba-RJ-sigma}
+\end{equation}
+These expressions require only the Lambert power law, the elliptic uniformisation, and sigma ratios; no inversion of $R_J$ is involved. The BA factors are generally quasiperiodic in $\xi$, while their opposite-shift products give elliptic modal powers.
+
+The points \eqref{eq:ba-points} are the three intersections of the horizontal line $y=1/\kappa$ with the Weierstrass cubic. The elliptic-curve addition law therefore gives
+\begin{equation}
+ a_1+a_2+a_3\equiv0\pmod{2\omega_1\mathbb Z+2\omega_3\mathbb Z}.
+ \label{eq:ba-lattice-sum}
+\end{equation}
+Equivalently, $\wp'(\xi)-1/\kappa$ has these three zeros and a triple pole at the origin. Representatives can be chosen to sum exactly to zero; changing representatives leaves the normalised expressions \eqref{eq:ba-sigma-modes} unchanged. These points are not half-periods, since their $\wp'$ values are nonzero.
+
+\subsection{A rational time change to the quadratic three-wave system}
+
+For compactness write $U=u_1u_2u_3$ and $V=v_1v_2v_3$. On the selected component, $Y=\kappa(U+V)$, so \eqref{eq:ba-rho} and \eqref{eq:ba-uniformisation} give the rational clock
+\begin{equation}
+ \frac{d\xi}{dz}=-\frac{\kappa F}{Y}
+ =-\frac{u_1v_1}{(1+u_2v_2)(u_1u_2u_3+v_1v_2v_3)}.
+ \label{eq:ba-rational-clock}
+\end{equation}
+Dividing \eqref{eq:ba-rational-modes} by this factor gives
+\begin{align}
+ \frac{du_1}{d\xi}&=v_2v_3,&\frac{du_2}{d\xi}&=v_1v_3,&\frac{du_3}{d\xi}&=v_1v_2,\notag\\
+ \frac{dv_1}{d\xi}&=u_2u_3,&\frac{dv_2}{d\xi}&=u_1u_3,&\frac{dv_3}{d\xi}&=u_1u_2.
+ \label{eq:ba-quadratic-system}
+\end{align}
+This canonical quadratic three-wave system has Hamiltonian
+\begin{equation}
+ \mathcal K=V-U,\qquad \mathcal K=-1/\kappa
+ \label{eq:ba-quadratic-H}
+\end{equation}
+on the selected trajectory, and preserves the two independent power differences. The BA formulas \eqref{eq:ba-sigma-modes} solve \eqref{eq:ba-quadratic-system} directly in $\xi$, with $u_jv_j=\gamma_j+\wp(\xi)$; composing them with \eqref{eq:ba-lambert-rho} recovers the original-time evolution. The proportional-mode Euler/Jacobi reduction has $v_j=c_ju_j$ with $\prod_jc_j=1$, hence $U=V$ and $\mathcal K=0$. The nonzero level \eqref{eq:ba-quadratic-H} retains general BA shifts.
+
+\subsection{Numerical comparison}
+
+Figure~\ref{fig:ba-three-wave} uses $\kappa=1$, $(\gamma_1,\gamma_2,\gamma_3)=(-1,0,1)$ and $\rho_0=-3$, for which $(g_2,g_3)=(4,-1)$ and
+\begin{equation}
+ \rho(z)=-1-2W_0(e^{1-z/2}).
+\end{equation}
+The compatible initial modes are $u_j(0)=\alpha_j\sqrt{\gamma_j-\rho_0}$ and $v_j(0)=\alpha_j^{-1}\sqrt{\gamma_j-\rho_0}$, with
+\begin{equation}
+ \alpha_1=1.1,\qquad \alpha_2=0.8,\qquad
+ \alpha_3=\frac{\sqrt{97}+1}{2\sqrt{24}\,\alpha_1\alpha_2}.
+\end{equation}
+The accompanying notebook \path{code/10_three_wave_lambert_ba.py} checks the Hamiltonian derivatives symbolically, and independently compares Carlson, Legendre and sigma formulas at 60-digit precision for two parameter choices. It checks all six mode derivatives against the full original Hamiltonian and the quadratic equations, the rational clock, compatible products, the lattice sum, and invariance under changing lattice representatives. The maximum scaled error in the sigma-versus-Legendre comparison is below $10^{-58}$ in these checks. Direct integration of the quadratic system agrees with the BA formulas to within $2\times10^{-15}$ on the plotted interval; these are observed errors for the specified data, not global continuation estimates.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figures/three_wave_lambert_ba.pdf}
+ \caption{Three-pair solutions in original time $z$ (top) and elliptic time $\xi$ (bottom). Lines evaluate the explicit mode formulas; open circles, squares and triangles independently integrate the corresponding equations for modes 1, 2 and 3. The top panels use the full Hamilton equations of \eqref{eq:ba-H}; the bottom panels use \eqref{eq:ba-quadratic-system}. Both cover the trajectory corresponding to $0\le z\le30$, with the elliptic argument decreasing from approximately $-0.584$ to $-1.134$. Integration uses DOP853 with relative tolerance $2\times10^{-12}$, absolute tolerance $2\times10^{-14}$, and maximum steps $0.15$ in $z$ and $0.01$ in $\xi$.}
+ \label{fig:ba-three-wave}
+\end{figure}
+
+
+\clearpage
 \begingroup
 \emergencystretch=1em
 \printbibliography

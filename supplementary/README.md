@@ -6,12 +6,16 @@ Section S2 contains the direct verification of reconstruction, moved from the
 main-paper appendix, including its theorem, proof and compatibility conditions.
 Section S3 contains the former Section 4.1 in full: higher-degree scalar curves,
 the N-extended Euler system, and the Fermat/incomplete-beta example.
-The equations and figure have S-prefixed numbering. The notation, derivations,
+Section S4 gives a three-pair rational system with Lambert-W modal powers,
+third-kind elliptic reconstruction, sigma/BA formulas, a rational change of
+time to the quadratic three-wave equations, and the BA lattice-sum relation.
+The equations and figures have S-prefixed numbering. The notation, derivations,
 mode solutions and numerical comparison are retained.
 
 - [Read the supplementary PDF](main.pdf).
 - `references.bib` is this document's own bibliography file.
 - `figures/case1_plot_1.pdf` is this document's own copy of the Bessel figure.
+- `figures/three_wave_lambert_ba.pdf` compares exact and integrated three-wave modes in both times.
 - S-prefixed references resolve within this document; ordinary main-paper
   section and equation numbers are given as plain text.
 - There are no external-document imports, links or auxiliary-file dependencies.
@@ -39,4 +43,5 @@ the supplement by ordinary prose, without linked equation or section imports.
 If main-paper equation numbering changes, the plain-text references in this
 supplement should be updated editorially; they have no build-time connection.
 The computational derivations and checks remain in
-`code/03_total_phase.py` and `code/07_inverse_spherical_bessel.py`.
+`code/03_total_phase.py`, `code/04_algebraic_examples.py`,
+`code/07_inverse_spherical_bessel.py` and `code/10_three_wave_lambert_ba.py`.
