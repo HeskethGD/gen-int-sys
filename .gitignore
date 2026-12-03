@@ -9,7 +9,11 @@ __marimo__/
 .env
 .env.*
 latex/build/
+supplementary/build/
 *.synctex.gz
 dist/
 
 notes/
+
+# Local exploratory notebooks, exports and checks.
+experiments/
