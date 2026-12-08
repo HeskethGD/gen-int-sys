@@ -58,6 +58,8 @@
 % Theorem block
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 
 \begin{document}
 
@@ -97,7 +99,7 @@ The modular example has explicit theta-constant mode solutions and a direct map 
 
 \section{Introduction}
 
-Integrable coupled-mode systems connect nonlinear optics with special-function theory. Resonant wave mixing and nonlinear directional couplers provide familiar examples \cite{armstrongInteractionsLightWaves1962,stolenParametricAmplificationFrequency1982,chenFourphotonParametricMixing1989,chenFourwaveMixingOptical1989,agrawalNonlinearFiberOptics2019,jensenNonlinearCoherentCoupler1982}, whose conserved modal-power combinations reduce the dynamics to a scalar autonomous differential equation. Cubic and quartic polynomial reductions lead to elliptic functions, with the individual mode amplitudes recovered by further quadratures \cite{jensenNonlinearCoherentCoupler1982,heskethGeneralComplexEnvelope2015,heskethFWMWeierstrassElliptic2026,heskethCompleteWeierstrassElliptic2026}. Under suitable parameter choices and initial conditions, these systems also connect with classical mechanics through projections to the Lagrange top and Duffing oscillator, while the Euler top appears as a special reduction \cite{Whittaker1937,kovacicJacobiEllipticFunctions2016}. More recently, we obtained local solutions for polynomial Kummer-type systems with interaction terms formed from products of $N>4$ modes, using hyperelliptic sigma functions and Abelian integrals \cite{zotero-item-855}.
+Integrable coupled-mode systems connect nonlinear optics with special-function theory. Resonant wave mixing and nonlinear directional couplers provide familiar examples \cite{armstrongInteractionsLightWaves1962,stolenParametricAmplificationFrequency1982,chenFourphotonParametricMixing1989,chenFourwaveMixingOptical1989,agrawalNonlinearFiberOptics2019,jensenNonlinearCoherentCoupler1982}, whose conserved modal-power combinations reduce the dynamics to a scalar autonomous differential equation. Cubic and quartic polynomial reductions lead to elliptic functions, with the individual mode amplitudes recovered by further quadratures \cite{jensenNonlinearCoherentCoupler1982,heskethGeneralComplexEnvelope2015,heskethFWMWeierstrassElliptic2026,heskethCompleteWeierstrassElliptic2026}. Under suitable parameter choices and initial conditions, these systems also connect with classical mechanics through projections to the Lagrange top and Duffing oscillator, while the Euler top appears as a special reduction \cite{Whittaker1937,kovacicJacobiEllipticFunctions2016,heskethNotesEllipticFunctions2026}. More recently, we obtained local solutions for polynomial Kummer-type systems with interaction terms formed from products of $N>4$ modes, using hyperelliptic sigma functions and Abelian integrals \cite{zotero-item-855}.
 
 The construction of integrable Hamiltonian systems has several established approaches. Lax representations relate the equations of motion to spectral invariants, while separation relations can be used to define commuting Hamiltonians and their separated equations. Stäckel transforms and coupling-constant metamorphosis provide ways to obtain related integrable systems from known ones \cite{krishnaswamiIntroductionLaxPairs2020,blaszakGeneralizedStackelSystems2011,sergyeyevCouplingConstantMetamorphosis2012}. These approaches offer a broad context for the present work, which concerns a particular family of resonantly coupled modes and uses a scalar autonomous equation as the starting point for its construction.
 
@@ -217,6 +219,11 @@ Choosing $\beta_N\ne0$ after relabelling if necessary, the $N-1$ quantities
     C_j=\beta_Nu_jv_j-\beta_ju_Nv_N,\qquad j=1,\ldots,N-1,
 \end{equation}
 commute with one another and with $H$. The system is therefore Liouville integrable on the regular locus where these $N$ integrals are functionally independent. A detailed verification is supplied in the supplementary computational notebooks. The constructions below use the explicit scalar reduction and reconstruction quadratures directly. No global invariant-torus or action--angle conclusion is asserted for the general complex systems.
+
+\begin{remark}[Interpretation as symmetry reduction]
+\label{rem:symmetry-reduction}
+The reduction above has a natural geometric interpretation, and we are grateful to an anonymous referee for suggesting it. Each modal power $x_j=u_jv_j$ generates the flow $(u_j,v_j)\mapsto(\lambda u_j,\lambda^{-1}v_j)$ with $\lambda\in\mathbb C^{*}$; on real restrictions in which $v_j$ is proportional to $\overline{u_j}$, unit-modulus $\lambda$ gives a phase rotation. The Hamiltonian \eqref{eq:Hamiltonian} is invariant under the $(N-1)$-dimensional subgroup defined by $\prod_{m}\lambda_m^{\beta_m}=1$, whose generators are the Manley--Rowe integrals $C_j$. These integrals are the components of the corresponding moment map, and its level sets are given by \eqref{eq:uvj-rho-gammaj} with fixed $\gamma_j$. Locally, on the regular locus where all $u_j,v_j\neq0$ and the action is free, Marsden--Weinstein reduction \cite{marsdenReductionSymplecticManifolds1974} at such a level leaves a single degree of freedom. This reduced system may be described by $\rho$ together with $U=\prod_m u_m^{\beta_m}$ and $V=\prod_m v_m^{\beta_m}$, subject to $UV=\prod_m(\gamma_m-\beta_m\rho)^{\beta_m}$, with reduced Hamiltonian $(U+V)P-Q$. Its zero-energy level gives \eqref{eq:drho-sqrd-ham}. In this language, \eqref{eq:eoms-rho-only} reconstructs the mode phases by quadrature, and solutions with constant modal powers are relative equilibria of the reduced system. The algebra of reduced invariants is closely related to the Kummer shape algebras of Odzijewicz and Wawreniuk \cite{odzijewiczClassicalQuantumKummer2016}. This viewpoint thus offers a complementary geometric account of the scalar reduction and reconstruction quadratures used throughout the paper.
+\end{remark}
 
 An independent differential-equation proof of the reconstruction identities is given in Section~S2 of the Supplementary Material. Reconstruction requires compatible initial products; constant modal powers require an additional compatibility condition, also treated there.
 
@@ -453,8 +460,8 @@ The system in \eqref{eq:elliptic-system} contains as special cases many well-kno
         3 & $\beta_j=1$  & 
         \begin{tableitemize}
                 \item Three-wave mixing in quadratic nonlinear material where $a_{j,k}=0$ but $a_j$ may be non-zero \cite{heskethGeneralComplexEnvelope2015,armstrongInteractionsLightWaves1962,odzijewiczIntegrabilityCorrespondenceClassical2018}.
-                \item Projection from $u_j, v_j$ to the Lagrange top \cite{Whittaker1937}, where $a_{j,k}=0$ but $a_j\ne0$ and special initial conditions and parameter values apply
-                \item Jacobi elliptic functions system for $\mathrm{sn}, \mathrm{cn}, \mathrm{dn}$ \cite{whittakerCourseModernAnalysis2021}, the Euler top \cite{Whittaker1937}, and a projection from $u_j, v_j$ to the Duffing oscillator \cite{kovacicJacobiEllipticFunctions2016}, where $a_j=a_{j,k}=0$ and special initial conditions apply such that $v_j \propto u_j$
+                \item Projection from $u_j, v_j$ to the Lagrange top \cite{Whittaker1937,heskethNotesEllipticFunctions2026}, where $a_{j,k}=0$ but $a_j\ne0$ and special initial conditions and parameter values apply
+                \item Jacobi elliptic functions system for $\mathrm{sn}, \mathrm{cn}, \mathrm{dn}$ \cite{whittakerCourseModernAnalysis2021}, the Euler top \cite{Whittaker1937}, and a projection from $u_j, v_j$ to the Duffing oscillator \cite{kovacicJacobiEllipticFunctions2016,heskethNotesEllipticFunctions2026}, where $a_j=a_{j,k}=0$ and special initial conditions apply such that $v_j \propto u_j$
         \end{tableitemize} \\
         \hline
         2 & $\beta_1=2$, $\beta_2=2$ & Orthogonal linearly polarised modes in cubic nonlinear material \cite{heskethGeneralComplexEnvelope2015,agrawalNonlinearFiberOptics2019}. \\
@@ -463,9 +470,9 @@ The system in \eqref{eq:elliptic-system} contains as special cases many well-kno
         \hline
         2 & $\beta_1=2$, $\beta_2=1$ & Two-wave mixing in quadratic nonlinear material where $a_{j,k}=0$ but $a_j$ may be non-zero \cite{heskethGeneralComplexEnvelope2015,armstrongInteractionsLightWaves1962}. \\
         \hline
-        1 & $\beta_1=4$& A system that can be thought of as the lemniscate exponential in the sense that $u_j(z)=\mathrm{cl}(z) + i\,\mathrm{sl}(z)$ and $v_j(z)=\mathrm{cl}(z) - i\,\mathrm{sl}(z)$, i.e., a version of Euler's formula for the exponential using lemniscate sine and cosine ($\mathrm{sl}, \mathrm{cl}$) \cite{whittakerCourseModernAnalysis2021}, where special initial conditions and parameter values apply. \\
+        1 & $\beta_1=4$& A system that can be thought of as the lemniscate exponential in the sense that $u_j(z)=\mathrm{cl}(z) + i\,\mathrm{sl}(z)$ and $v_j(z)=\mathrm{cl}(z) - i\,\mathrm{sl}(z)$, i.e., a version of Euler's formula for the exponential using lemniscate sine and cosine ($\mathrm{sl}, \mathrm{cl}$) \cite{whittakerCourseModernAnalysis2021,heskethNotesEllipticFunctions2026}, where special initial conditions and parameter values apply. \\
         \hline
-        1 & $\beta_1=3$& Dixon elliptic functions \cite{zotero-item-852} where $a_{j,k}=0$ but $a_j\ne0$ and special initial conditions and parameter values apply. \\
+        1 & $\beta_1=3$& Dixon elliptic functions \cite{zotero-item-852,heskethNotesEllipticFunctions2026} where $a_{j,k}=0$ but $a_j\ne0$ and special initial conditions and parameter values apply. \\
         \hline
     \end{tabularx}
 \end{center}
