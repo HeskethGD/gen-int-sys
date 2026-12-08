@@ -58,6 +58,14 @@
 % Theorem block
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{examplebase}[theorem]{Example}
+\newenvironment{example}
+  {\pushQED{\qed}\renewcommand{\qedsymbol}{$\lozenge$}\examplebase}
+  {\popQED\endexamplebase}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -88,7 +96,7 @@ The freedom to realise special-function dynamics within integrable Kummer-type H
 We investigate this freedom through examples constructed from prescribed autonomous scalar equations, using the established reduction and mode-reconstruction framework.
 A local holomorphic equation $\rho'=f(\rho)$ determines a family of canonical Hamiltonians on a selected energy level, subject to regularity and compatible branch choices.
 We introduce the category of log-augmented polynomial systems, whose polynomial mode equations retain logarithmic terms in their scalar reductions, and illustrate it with examples including the Lotka--Volterra model and a parity-time-symmetric dimer.
-For rational generating equations, we prove a correspondence with extended Lambert--W-type inverse laws and establish elementary evaluation of rational reconstruction quadratures. Algebraic mode-reconstruction integrands can instead lead to Abelian integrals; a two-pair example has Lambert--W modal powers and first-kind elliptic integrals in every mode amplitude.
+For rational generating equations, we prove a correspondence with extended Lambert--W-type inverse laws and establish elementary evaluation of rational reconstruction quadratures. Algebraic mode-reconstruction integrands can instead lead to Abelian integrals, and a two-pair example has Lambert--W modal powers and first-kind elliptic integrals in every mode amplitude.
 A further construction uses the modular $\lambda$ function.
 The modular example has explicit theta-constant mode solutions and a direct map to the Darboux--Halphen system.
 \end{abstract}
@@ -103,9 +111,9 @@ Integrable coupled-mode systems connect nonlinear optics with special-function t
 
 The construction of integrable Hamiltonian systems has several established approaches. Lax representations relate the equations of motion to spectral invariants, while separation relations can be used to define commuting Hamiltonians and their separated equations. Stäckel transforms and coupling-constant metamorphosis provide ways to obtain related integrable systems from known ones \cite{krishnaswamiIntroductionLaxPairs2020,blaszakGeneralizedStackelSystems2011,sergyeyevCouplingConstantMetamorphosis2012}. These approaches offer a broad context for the present work, which concerns a particular family of resonantly coupled modes and uses a scalar autonomous equation as the starting point for its construction.
 
-The closest precedents are the resonant Hamiltonians studied by Kummer and their subsequent generalisations. Kummer studied resonant normal forms of coupled harmonic oscillators. For a single resonance, the truncated Hamiltonian is automatically integrable; in our notation, these truncations have constant $P$ and polynomial $Q$, arising from Birkhoff normalisation \cite{kummerResonantClassicalHamiltonians1990}. Related work on integrable multiboson systems and intensity-dependent conversion allowed functions of mode occupations to enter both the diagonal and interaction terms, with explicit constructions linked to orthogonal polynomials \cite{odzijewiczIntegrableMultibosonSystems2001,horowskiSystemsIntensitydependentConversion2004}. Odzijewicz and Wawreniuk formulated a classical and quantum Kummer-shape framework with smooth power-dependent functions in place of the polynomial and constant choices. Their examples include a non-polynomial classical Hamiltonian associated with a deformed oscillator algebra \cite{odzijewiczClassicalQuantumKummer2016}. Their studies of three- and four-wave mixing further connect this framework with nonlinear optics \cite{odzijewiczIntegrabilityCorrespondenceClassical2018,odzijewiczIntegrableClassicalQuantum2020}.
+The closest precedents are the resonant Hamiltonians studied by Kummer and their subsequent generalisations. Kummer's setting is the Birkhoff normal-form analysis of coupled harmonic oscillators near resonance, in which truncating the normal form at a single resonance gives an automatically integrable Hamiltonian \cite{kummerResonantClassicalHamiltonians1990}. The Hamiltonians considered here, defined in \eqref{eq:Hamiltonian}, consist of a resonant mixing term with coupling coefficient $P$ and a diagonal term $Q$, both functions of the modal powers $u_jv_j$ of the canonical mode pairs $(u_j,v_j)$. Kummer's truncated Hamiltonians are the special case of constant $P$ and polynomial $Q$. In the present work, $P$ and $Q$ are specified directly, either explicitly or so as to reproduce a prescribed scalar equation. Related work on integrable multiboson systems and intensity-dependent conversion allowed functions of mode occupations to enter both the diagonal and interaction terms, with explicit constructions linked to orthogonal polynomials \cite{odzijewiczIntegrableMultibosonSystems2001,horowskiSystemsIntensitydependentConversion2004}. Odzijewicz and Wawreniuk formulated a classical and quantum Kummer-shape framework with smooth power-dependent functions in place of the polynomial and constant choices. Their examples include a non-polynomial classical Hamiltonian associated with a deformed oscillator algebra \cite{odzijewiczClassicalQuantumKummer2016}. Their studies of three- and four-wave mixing further connect this framework with nonlinear optics \cite{odzijewiczIntegrabilityCorrespondenceClassical2018,odzijewiczIntegrableClassicalQuantum2020}.
 
-We believe that the freedom to realise a wider range of special functions in Kummer-type systems remains underexplored. The established freedom in the coefficient functions makes it possible to explore scalar dynamics beyond the familiar elliptic examples. Polynomial mode equations can themselves conceal such behaviour: logarithmic terms in a conserved Hamiltonian may disappear from the equations of motion after the conserved value is used, yet remain in the reduced scalar equation. The classical two-species Lotka--Volterra predator--prey system is a familiar example: its polynomial equations possess a logarithmic first integral, and the scalar reduction considered below retains logarithmic terms \cite{baigentLotkaVolterraDynamicsIntroduction}. Polynomial coupled equations therefore need not lead to an elliptic or hyperelliptic reduction. Conversely, allowing non-polynomial Hamiltonians provides a way to embed prescribed scalar dynamics and special functions into coupled canonical systems. These observations motivate treating the scalar equation as a means both of constructing systems and of comparing their dynamics.
+We believe that the freedom to realise a wider range of special functions in Kummer-type systems remains underexplored. The established freedom in the coefficient functions makes it possible to explore scalar dynamics beyond the familiar elliptic examples. Polynomial mode equations can themselves conceal such behaviour: logarithmic terms in a conserved Hamiltonian may disappear from the equations of motion after the conserved value is used, yet remain in the reduced scalar equation. The classical two-species Lotka--Volterra predator--prey system is a familiar example: its polynomial equations possess a logarithmic first integral, and the scalar reduction in Example~\ref{ex:lotka-volterra} retains logarithmic terms \cite{baigentLotkaVolterraDynamicsIntroduction}. Polynomial coupled equations therefore need not lead to an elliptic or hyperelliptic reduction. Conversely, allowing non-polynomial Hamiltonians provides a way to embed prescribed scalar dynamics and special functions into coupled canonical systems. These observations motivate treating the scalar equation as a means both of constructing systems and of comparing their dynamics.
 
 \subsection{Our contribution}
 \label{sec:our-contribution}
@@ -124,23 +132,25 @@ These contributions use the known reduction and reconstruction mechanism to inve
 \subsection{Organisation of the paper}
 \label{sec:organisation}
 
-We first recall the general Hamiltonian reduction and develop the inverse construction. We then review elliptic examples, introduce log-augmented systems, and establish the rational generating-equation results. The modular $\lambda$ construction follows. The Discussion outlines a compatibility condition for prescribed modal phases. Its derivation, the total-phase formulation, an inverse spherical Bessel example, and higher-degree scalar extensions are given in the Supplementary Material. Supporting integrability and Weierstrass-reparameterisation arguments are supplied in the accompanying computational notebooks.
+Section~\ref{sec:gen-ham-system} recalls the Hamiltonian reduction and reconstruction mechanism, summarised in Proposition~\ref{prop:scalar-reduction}. Section~\ref{sec:ode-generation} develops the inverse construction from a prescribed scalar equation, stated as Proposition~\ref{prop:inverse-construction}. Section~\ref{sec:elliptic-examples} places established optical, classical-mechanical and elliptic-function systems within the framework. Section~\ref{sec:lotka-volterra-related} defines log-augmented polynomial systems and illustrates them with examples. Section~\ref{sec:rational-generating-equations} establishes the correspondence between rational generating equations and extended Lambert--W-type inverse laws, together with its consequences for mode reconstruction. Section~\ref{sec:modular-example} gives the modular $\lambda$ construction, and Section~\ref{sec:conclusion} discusses open questions.
+
+The Supplementary Material contains four further developments. Section~S1 gives a total-phase formulation for prescribed modal phases, with an inverse spherical Bessel example. Section~S2 gives a direct differential-equation proof of the reconstruction identities. Section~S3 treats higher-degree scalar curves, and Section~S4 extends the rational generating-equation construction to three mode pairs with Baker--Akhiezer mode solutions. These are summarised in Section~\ref{sec:supplementary-discussion}. Symbolic and numerical checks, including the Weierstrass-reparameterisation arguments, are supplied in the accompanying computational notebooks.
 
 \section{The general Hamiltonian system}
 \label{sec:gen-ham-system}
 In this section we recall the established Hamiltonian reduction and reconstruction mechanism in the notation used for the subsequent construction.
 
-The separation and reconstruction mechanism is established in the Kummer literature. Kummer's single-resonance truncations have constant resonant coupling ($P$ constant in our notation) and polynomial power dependence ($Q$ polynomial), subject to the degree restrictions of his normal-form setting \cite{kummerResonantClassicalHamiltonians1990}. Odzijewicz and Wawreniuk allowed smooth power-dependent coupling and diagonal functions, corresponding to $P$ and $Q$, and obtained the separated scalar equation and reconstruction quadratures \cite[Section~2, especially Eq.~(2.31)]{odzijewiczClassicalQuantumKummer2016}. Their formulation uses conjugate oscillator variables and a positive coupling function; here we work locally with independent complex canonical variables and holomorphic coefficients. Thus the functional freedom in $P,Q$ is inherited from their framework; we use its local complex counterpart here and do not claim this generality as a new contribution.
+The separation and reconstruction mechanism is established in the Kummer literature. Kummer's single-resonance truncations have constant resonant coupling ($P$ constant in our notation) and polynomial power dependence ($Q$ polynomial), subject to the degree restrictions of his normal-form setting \cite{kummerResonantClassicalHamiltonians1990}. Odzijewicz and Wawreniuk allowed smooth power-dependent coupling and diagonal functions, corresponding to $P$ and $Q$, and obtained the separated scalar equation and reconstruction quadratures \cite[Section~2, especially Eq.~(2.31)]{odzijewiczClassicalQuantumKummer2016}. Their formulation uses conjugate oscillator variables and a positive coupling function. Here we work locally with independent complex canonical variables and holomorphic coefficients. Thus the functional freedom in $P,Q$ is inherited from their framework. We use its local complex counterpart here and do not claim this generality as a new contribution.
 
 The notation is motivated by nonlinear optics and elliptic function theory.
 Unless otherwise stated, the complex constructions are local: $P,Q$ are holomorphic on an open domain $\Omega\subset\mathbb C^N$, and the modes are holomorphic on a simply connected open domain $D\subset\mathbb C$ with $x(D)\subset\Omega$.
-Meromorphic coefficients are restricted to domains avoiding their poles; roots, logarithms, and inverse functions are taken on compatible local branches, and every displayed division is restricted to a nonzero denominator.
+Meromorphic coefficients are restricted to domains avoiding their poles. Roots, logarithms, and inverse functions are taken on compatible local branches, and every displayed division is restricted to a nonzero denominator.
 Real restrictions may be taken where these expressions are defined. These local statements assert neither global single-valuedness nor continuation through singularities.
 
 Let $N\in\mathbb Z^+$ and consider canonical pairs $u_j,v_j:D\to\mathbb C$ $(j=1,\ldots,N)$, with $v_j(z)$ the Hamiltonian conjugate of $u_j(z)$.
 In analogy with nonlinear optics we refer to $u_j, v_j$ as modes and the product $u_j v_j$ as modal power. 
 The modes are functions of a single independent variable $z$ that might represent propagation length in nonlinear optics or time in quantum mechanics. 
-For $P,Q:\Omega\to\mathbb C$ as above and integers $\beta_m\in\mathbb Z$ $(m=1,\ldots,N)$ with $\sum_m\beta_m\ne0$, define the canonical Hamiltonian:
+For holomorphic $P,Q:\Omega\to\mathbb C$ and integers $\beta_m\in\mathbb Z$ $(m=1,\ldots,N)$ with $\sum_m\beta_m\ne0$, define the canonical Hamiltonian:
 \begin{equation}
     H\left(u_1,\dots, u_N, v_1,\dots, v_N\right) = \left(\prod_{m=1}^{N} u_{m}^{{\beta}_{m}} + \prod_{m=1}^{N} v_{m}^{{\beta}_{m}}\right) P{\left(u_1 v_1, \dots , u_N v_N \right)} - Q{\left(u_1 v_1, \dots , u_N v_N\right)} \label{eq:Hamiltonian}
 \end{equation}
@@ -218,14 +228,38 @@ Choosing $\beta_N\ne0$ after relabelling if necessary, the $N-1$ quantities
 \begin{equation}
     C_j=\beta_Nu_jv_j-\beta_ju_Nv_N,\qquad j=1,\ldots,N-1,
 \end{equation}
-commute with one another and with $H$. The system is therefore Liouville integrable on the regular locus where these $N$ integrals are functionally independent. A detailed verification is supplied in the supplementary computational notebooks. The constructions below use the explicit scalar reduction and reconstruction quadratures directly. No global invariant-torus or action--angle conclusion is asserted for the general complex systems.
+express the intermodal power laws \eqref{eq:manley-rowe-diff-beta}. We summarise the reduction and reconstruction mechanism of this section as follows.
+
+\begin{proposition}[Scalar reduction and reconstruction, cf.~\cite{kummerResonantClassicalHamiltonians1990,odzijewiczClassicalQuantumKummer2016}]
+\label{prop:scalar-reduction}
+Let $H$ be given by \eqref{eq:Hamiltonian}.
+\begin{enumerate}[label=(\roman*)]
+    \item The quantities $C_1,\ldots,C_{N-1}$ are in involution with one another and with $H$. Hence the system is Liouville integrable on the regular locus where $H$ and the $C_j$ are functionally independent.
+    \item Let $u_j,v_j$ be a local holomorphic solution of Hamilton's equations \eqref{eq:eoms} on $H=0$ along which $P$ and every $u_j,v_j$ are nonzero. Then there are constants $\gamma_j$ with $\sum_j\gamma_j=0$ such that $u_jv_j=\gamma_j-\beta_j\rho$, with $\rho$ defined by \eqref{eq:rho-mean-mode-pow}.
+    \item Along such a solution, $\rho$ satisfies the autonomous scalar equation \eqref{eq:drho-sqrd-ham}, and the modes satisfy the separated equations \eqref{eq:eoms-rho-only}, whose right-hand sides depend on $z$ only through $\rho$ and $\rho'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), use the Poisson bracket $\{f,g\}=\sum_k\left(\partial_{u_k}f\,\partial_{v_k}g-\partial_{v_k}f\,\partial_{u_k}g\right)$, for which Hamilton's equations read $f'=\{f,H\}$. Writing $U=\prod_m u_m^{\beta_m}$ and $V=\prod_m v_m^{\beta_m}$, direct computation gives
+\begin{equation}
+    \{x_j,x_k\}=0,\qquad
+    \{x_j,U\}=-\beta_jU,\qquad
+    \{x_j,V\}=\beta_jV.
+\end{equation}
+Hence $\{C_j,U\}=\{C_j,V\}=0$, and each $C_j$ commutes with every function of $x_1,\ldots,x_N$. It follows that $\{C_j,C_k\}=0$ and $\{C_j,H\}=0$.
+For (ii), equation \eqref{eq:duvj-u-v-prod-minus} gives \eqref{eq:duvj-rho}, which integrates to \eqref{eq:uvj-rho-gammaj}.
+For (iii), combining \eqref{eq:u-v-prod-P-Q-pos} with \eqref{eq:rho-prime-u-v-prod} gives \eqref{eq:-u-v-prod-fs-det}. Multiplying its two relations and using (ii) gives \eqref{eq:drho-sqrd-ham}, while substituting them into \eqref{eq:eoms} gives \eqref{eq:eoms-rho-only}.
+\end{proof}
+
+No global invariant-torus or action--angle conclusion is asserted for the general complex systems. The constructions in Sections~\ref{sec:ode-generation}--\ref{sec:modular-example} use the explicit scalar reduction and reconstruction quadratures directly.
 
 \begin{remark}[Interpretation as symmetry reduction]
 \label{rem:symmetry-reduction}
-The reduction above has a natural geometric interpretation, and we are grateful to an anonymous referee for suggesting it. Each modal power $x_j=u_jv_j$ generates the flow $(u_j,v_j)\mapsto(\lambda u_j,\lambda^{-1}v_j)$ with $\lambda\in\mathbb C^{*}$; on real restrictions in which $v_j$ is proportional to $\overline{u_j}$, unit-modulus $\lambda$ gives a phase rotation. The Hamiltonian \eqref{eq:Hamiltonian} is invariant under the $(N-1)$-dimensional subgroup defined by $\prod_{m}\lambda_m^{\beta_m}=1$, whose generators are the Manley--Rowe integrals $C_j$. These integrals are the components of the corresponding moment map, and its level sets are given by \eqref{eq:uvj-rho-gammaj} with fixed $\gamma_j$. Locally, on the regular locus where all $u_j,v_j\neq0$ and the action is free, Marsden--Weinstein reduction \cite{marsdenReductionSymplecticManifolds1974} at such a level leaves a single degree of freedom. This reduced system may be described by $\rho$ together with $U=\prod_m u_m^{\beta_m}$ and $V=\prod_m v_m^{\beta_m}$, subject to $UV=\prod_m(\gamma_m-\beta_m\rho)^{\beta_m}$, with reduced Hamiltonian $(U+V)P-Q$. Its zero-energy level gives \eqref{eq:drho-sqrd-ham}. In this language, \eqref{eq:eoms-rho-only} reconstructs the mode phases by quadrature, and solutions with constant modal powers are relative equilibria of the reduced system. The algebra of reduced invariants is closely related to the Kummer shape algebras of Odzijewicz and Wawreniuk \cite{odzijewiczClassicalQuantumKummer2016}. This viewpoint thus offers a complementary geometric account of the scalar reduction and reconstruction quadratures used throughout the paper.
+The reduction in Proposition~\ref{prop:scalar-reduction} has a natural geometric interpretation, and we are grateful to a reviewer for suggesting it. Each modal power $x_j$ generates the flow $(u_j,v_j)\mapsto(\lambda u_j,\lambda^{-1}v_j)$ with $\lambda\in\mathbb C^{*}$, which is a phase rotation on real restrictions. The Hamiltonian \eqref{eq:Hamiltonian} is invariant under the $(N-1)$-dimensional subgroup $\prod_{m}\lambda_m^{\beta_m}=1$, whose moment map has components $C_j$ and level sets \eqref{eq:uvj-rho-gammaj}. Locally, on the regular locus where the action is free, Marsden--Weinstein reduction \cite{marsdenReductionSymplecticManifolds1974} at such a level leaves one degree of freedom, with reduced Hamiltonian $(U+V)P-Q$ in terms of $\rho$, $U=\prod_m u_m^{\beta_m}$ and $V=\prod_m v_m^{\beta_m}$. Its zero-energy level gives \eqref{eq:drho-sqrd-ham}, the equations \eqref{eq:eoms-rho-only} reconstruct the mode phases by quadrature, and constant modal powers correspond to relative equilibria. The reduced invariants are closely related to the Kummer shape algebras of Odzijewicz and Wawreniuk \cite{odzijewiczClassicalQuantumKummer2016}.
 \end{remark}
 
-An independent differential-equation proof of the reconstruction identities is given in Section~S2 of the Supplementary Material. Reconstruction requires compatible initial products; constant modal powers require an additional compatibility condition, also treated there.
+An independent differential-equation proof of the reconstruction identities is given in Section~S2 of the Supplementary Material. Reconstruction requires compatible initial products, and constant modal powers require an additional compatibility condition, also treated there.
 
 \section{Generating integrable systems from an autonomous differential equation}
 \label{sec:ode-generation}
@@ -278,16 +312,24 @@ The equations of motion can again be derived using \eqref{eq:eoms} where one wou
     &= \frac{\varsigma}{2\sqrt{F^2 + 4P^2R}} \left(2F\partial_{x_j}F + 8PR\partial_{x_j}P + 4P^2\partial_{x_j}R\right), \notag \\
     &= \frac{\varsigma}{\sqrt{F^2 + 4P^2R}} \left(F\partial_{x_j}F + 4PR\partial_{x_j}P + \frac{2\beta_j P^2 R}{x_j}\right).
 \end{align}
-where, having obtained the equations of motion we again work on the zero energy level such that $H=0$ and \eqref{eq:u-v-prod-P-Q-pos} still holds. 
-The same calculation as in Section \ref{sec:gen-ham-system} shows that the system again conserves the Hamiltonian and the Manley-Rowe like intermodal power laws that stem from \eqref{eq:manley-rowe-diff-beta}. 
-Furthermore, the differential equations for $u_j, v_j$ indeed yield the target:
+Having obtained the equations of motion, we again work on the zero energy level $H=0$, so that \eqref{eq:u-v-prod-P-Q-pos} still holds. The construction is summarised as follows.
+
+\begin{proposition}[Hamiltonians generated by a scalar equation]
+\label{prop:inverse-construction}
+Let $f$, $\rho$ and the constants $\gamma_j$, with $\sum_j\gamma_j=0$, be as in this section, and let $F$ be holomorphic on $\Omega$ with $F(\gamma_1-\beta_1\rho,\ldots,\gamma_N-\beta_N\rho)=f(\rho)$ on the conserved power line. Let $P$ be holomorphic and nonzero on $\Omega$, and suppose that $F^2+4P^2R$ has a holomorphic square root on $\Omega$, which defines $Q$ through \eqref{eq:Q-F-P-R}. Consider a local holomorphic solution of Hamilton's equations for the resulting Hamiltonian, on $H=0$ and with intermodal constants $\gamma_j$, along which every $u_j,v_j$ is nonzero. Then
 \begin{equation}
     {\rho'}^2=f(\rho)^2,
-\end{equation} 
-where the branch of $\rho'=\pm f(\rho)$ is fixed by the initial condition. 
-We note that although $Q$ is substituted in terms of $F$, one may still choose $P$ subject to the local regularity conditions, so $f$ does not generate a unique system.
-In particular, $F$ must have a holomorphic extension to the modal-power domain, and $F^2+4P^2R$ must admit the selected holomorphic square root defining $Q$. A nonzero radicand at the initial point is sufficient after shrinking the domain.
-The reconstruction formulas require $P$ and the modal products to be nonzero; the direct reconstruction theorem in Section~S2 of the Supplementary Material applies where $f(\rho)\ne0$, with stationary cases treated separately there.
+\end{equation}
+and on any region where $f(\rho)\ne0$, the branch of $\rho'=\pm f(\rho)$ is fixed by the initial condition. The modes are recovered from $\rho$ by the separated equations \eqref{eq:eoms-rho-only}.
+\end{proposition}
+
+\begin{proof}
+The Hamiltonian has the form \eqref{eq:Hamiltonian}, so Proposition~\ref{prop:scalar-reduction} applies. By part (iii), $\rho'^2=Q^2-4P^2R$ evaluated on the conserved power line. By the definition of $Q$, this equals $F^2$ evaluated there, which is $f(\rho)^2$. Continuity of $\rho'$ fixes the sign where $f(\rho)\ne0$, and the reconstruction statement is part (iii) of Proposition~\ref{prop:scalar-reduction}.
+\end{proof}
+
+Although $Q$ is expressed in terms of $F$, the function $P$ may still be chosen freely subject to these regularity conditions, so $f$ does not generate a unique system.
+A nonzero radicand at the initial point is sufficient for the holomorphic square root after shrinking the domain.
+The direct reconstruction theorem in Section~S2 of the Supplementary Material applies where $f(\rho)\ne0$, and stationary cases are treated separately there.
 
 \begin{lemma}[Removal of a common modal-power factor]
 \label{lem:common-modal-power-factor}
@@ -386,40 +428,47 @@ The same argument applies on any fixed energy level after subtracting the energy
 \subsection{Nonlinear mixing terms and local reparameterisation}
 \label{sec:equivalent-mixing-functions}
 
-A Hamiltonian that depends nonlinearly on the mixing terms may also admit a representation within the family considered here on a chosen level set.
-To see this, write $x=(x_1,\ldots,x_N)$, $U=\prod_j u_j^{\beta_j}$, $V=\prod_j v_j^{\beta_j}$, and consider
+A Hamiltonian that depends nonlinearly on the mixing terms may also admit a representation within the family \eqref{eq:Hamiltonian} on a chosen level set.
+Write $x=(x_1,\ldots,x_N)$, $U=\prod_j u_j^{\beta_j}$ and $V=\prod_j v_j^{\beta_j}$.
+
+\begin{lemma}[Nonlinear functions of the mixing terms]
+\label{lem:nonlinear-mixing}
+Consider
 \begin{equation}
-    \mathcal H_S=P(x)S(U+V)-Q(x).
+    \mathcal H_S=P(x)S(U+V)-Q(x),
 \end{equation}
-Work locally where $P\ne0$ and $S$ admits a differentiable local inverse with nonvanishing derivative; in the complex setting, take a regular holomorphic inverse branch.
-On the corresponding branch of $\mathcal H_S=0$, applying $S^{-1}$ gives
+and work locally where $P\ne0$ and $S$ admits a regular holomorphic local inverse branch with nonvanishing derivative. Define
 \begin{equation}
-    U+V=\widetilde Q(x),
-    \qquad \widetilde Q(x)=S^{-1}\!\left(\frac{Q(x)}{P(x)}\right).
+    \widetilde Q(x)=S^{-1}\!\left(\frac{Q(x)}{P(x)}\right),
+    \qquad
+    A(x)=P(x)S'(\widetilde Q(x)),
+    \qquad
+    \widetilde H=A(x)(U+V)-A(x)\widetilde Q(x).
 \end{equation}
-Thus the same local level set is described by $K=U+V-\widetilde Q(x)=0$, a Hamiltonian of the original form with coupling function $1$.
+Then $\widetilde H$ has the form \eqref{eq:Hamiltonian}, with coefficients $A$ and $A\widetilde Q$. On the corresponding branch of $\mathcal H_S=0$, it vanishes and generates the same Hamilton equations as $\mathcal H_S$ in the original variable $z$.
+\end{lemma}
+
+\begin{proof}
+On the chosen branch of $\mathcal H_S=0$, applying $S^{-1}$ gives $U+V=\widetilde Q(x)$. Thus the same local level set is described by $K=U+V-\widetilde Q(x)=0$, a Hamiltonian of the original form with coupling function $1$.
 Equality of the level sets alone does not identify their parametrised dynamics.
-Indeed, differentiating $S(\widetilde Q)=Q/P$ shows that, on this level, Hamilton's equations take the form
+Differentiating $S(\widetilde Q)=Q/P$ shows that, on this level, Hamilton's equations take the form
 \begin{equation}
     \frac{du_j}{dz}=\partial_{v_j}\mathcal H_S=A(x)\partial_{v_j}K,
     \qquad
-    \frac{dv_j}{dz}=-\partial_{u_j}\mathcal H_S=-A(x)\partial_{u_j}K,
+    \frac{dv_j}{dz}=-\partial_{u_j}\mathcal H_S=-A(x)\partial_{u_j}K.
     \label{eq:nonlinear-mixing-vector-factor}
 \end{equation}
-where $A(x)=P(x)S'(\widetilde Q(x))$. Thus the mode derivatives differ from those generated by $K$ by the same nonzero factor $A(x)$. The solution curves therefore agree after the local change of parameter $d\xi/dz=A(x(z))$, as in Lemma \ref{lem:common-modal-power-factor}.
-Alternatively, define
-\begin{equation}
-    \widetilde H=A(x)K
-    =A(x)(U+V)-A(x)\widetilde Q(x).
-\end{equation}
-This has the original Hamiltonian form with coefficients $A$ and $A\widetilde Q$. On $K=0$, the terms produced by differentiating $A$ in $\widetilde H=AK$ vanish, so this Hamiltonian gives the same Hamilton equations as $\mathcal H_S$ on the selected level in the original variable $z$.
+Since $\widetilde H=AK$, the terms produced by differentiating $A$ vanish on $K=0$, and so $\widetilde H$ generates the equations \eqref{eq:nonlinear-mixing-vector-factor}.
+\end{proof}
+
+Equation \eqref{eq:nonlinear-mixing-vector-factor} also shows that the mode derivatives generated by $\mathcal H_S$ differ from those generated by $K$ by the nonzero factor $A(x)$. The solution curves therefore agree after the local change of parameter $d\xi/dz=A(x(z))$, as in Lemma \ref{lem:common-modal-power-factor}.
 Consequently, a locally invertible function of $U+V$ does not enlarge the class of level-set dynamics represented by arbitrary $P,Q$, although this equivalence may not be apparent from the initial Hamiltonian expression.
-The equivalence is local to the chosen inverse branch and level set; the Hamiltonians need not generate the same dynamics away from that level.
+The equivalence is local to the chosen inverse branch and level set. The Hamiltonians need not generate the same dynamics away from that level.
 
 \section{Nonlinear optics, classical mechanics, and elliptic functions}
 \label{sec:elliptic-examples}
 
-Continuous-wave and quasi-continuous-wave nonlinear optics, where temporal derivatives can be neglected, provides a broad hierarchy of integrable coupled-mode systems, many with elliptic-function solutions. Here we recap the importance and extent of this hierarchy by presenting a common system and summarising its optical and classical-mechanical special cases. Detailed solutions of the established optical models are left to the cited literature; higher-degree scalar extensions are outlined in Section~\ref{sec:conclusion} and developed in Section~S3 of the Supplementary Material.
+Continuous-wave and quasi-continuous-wave nonlinear optics, where temporal derivatives can be neglected, provides a broad hierarchy of integrable coupled-mode systems, many with elliptic-function solutions. Here we recap the importance and extent of this hierarchy by presenting a common system and summarising its optical and classical-mechanical special cases. Detailed solutions of the established optical models are left to the cited literature. Higher-degree scalar extensions are outlined in Section~\ref{sec:supplementary-discussion} and developed in Section~S3 of the Supplementary Material.
 
 For constants $a_j, a_{j,k}, c \in \mathbb{C}$, let us consider the $N \le 4$ mode system with:
 \begin{align}
@@ -436,7 +485,7 @@ with $a_{j,k}=a_{k,j}$, and Hamilton's equations give:
 \frac{\partial}{\partial z} u_j &= \partial_{v_j}H = -\left({a}_{j} + \sum_{k=1}^{N} {a}_{j,k} u_k v_k \right) u_j + \frac{c {\beta}_{j}}{v_j} \prod_{k=1}^{N} v^{{\beta}_{k}}_k, \notag \\
 \frac{\partial}{\partial z} v_j &= -\partial_{u_j}H =\left({a}_{j} + \sum_{k=1}^{N} {a}_{j,k} u_k v_k \right) v_j - \frac{c {\beta}_{j}}{u_j} \prod_{k=1}^{N} u^{{\beta}_{k}}_k. \label{eq:elliptic-system}
 \end{align}
-As before, after deriving the equations of motion we restrict to the zero-energy level $H=0$; the constant $a_0$ offsets this energy level within $Q$.
+As in Section~\ref{sec:gen-ham-system}, after deriving the equations of motion we restrict to the zero-energy level $H=0$, and the constant $a_0$ offsets this energy level within $Q$.
 
 By \eqref{eq:uvj-rho-gammaj} and \eqref{eq:drho-sqrd-ham} we have:
 \begin{equation}
@@ -444,9 +493,11 @@ By \eqref{eq:uvj-rho-gammaj} and \eqref{eq:drho-sqrd-ham} we have:
     \rho'^{2} = \left({a}_{0} + \sum_{j=1}^{N} {a}_{j}\left({\gamma}_{j} - {\beta}_{j} \rho\right) + \sum_{j,k=1}^N \frac{{a}_{j,k}}{2}\left({\gamma}_{j} - {\beta}_{j} \rho\right) \left({\gamma}_{k} - {\beta}_{k} \rho\right) \right)^{2} - 4 c^{2} \prod_{j=1}^{N} \left({\gamma}_{j} - {\beta}_{j} \rho\right)^{{\beta}_{j}}
 \end{equation}
 and thus, provided we limit ourselves to values of $a_{j,k}$, $N$ and $\beta_j$ that ensure the right hand side of \eqref{eq:drho-sqrd-elliptic-examples} is a cubic or quartic in $\rho$, then $\rho$ is generically an elliptic function of $z$ and $u_j, v_j$ can be expressed in terms of Weierstrass $\sigma$, $\zeta$, and $\wp$. 
-The system in \eqref{eq:elliptic-system} contains as special cases many well-known systems from nonlinear optics, elliptic function theory, and classical mechanics, which we summarise in the table below where, unless further specified, $Q, P$ take the most general forms given in \eqref{eq:Q-elliptic-system}.
+The system in \eqref{eq:elliptic-system} contains as special cases many well-known systems from nonlinear optics, elliptic function theory, and classical mechanics, which we summarise in Table~\ref{tab:elliptic-special-cases}, where, unless further specified, $Q, P$ take the most general forms given in \eqref{eq:Q-elliptic-system}.
 
 \begin{center}
+    \captionof{table}{Integrable systems contained in \eqref{eq:elliptic-system}, ordered by the number of modes $N$ and the exponents $\beta_j$.}
+    \label{tab:elliptic-special-cases}
     \renewcommand{\arraystretch}{1.25}
     \begin{tabularx}{\textwidth}{|L{0.03\textwidth}|L{0.22\textwidth}|Y|}
         \hline
@@ -480,27 +531,33 @@ The system in \eqref{eq:elliptic-system} contains as special cases many well-kno
 \section{Log-augmented polynomial systems}
 \label{sec:lotka-volterra-related}
 
-For $N=1$, the system has one canonical mode pair and is automatically Liouville integrable, with the Hamiltonian itself providing the required first integral on the regular locus.
-The one-pair examples in this section are included as simple demonstrations of the scalar reduction, inverse construction, and special-function solutions used in the broader multimode setting; their integrability is not itself a new result.
+For $N=1$, Hamilton's equations \eqref{eq:eoms} for the Hamiltonian \eqref{eq:Hamiltonian} involve a single canonical mode pair and are automatically Liouville integrable, with $H$ itself providing the required first integral on the regular locus.
+The one-pair examples in this section are included as simple demonstrations of the scalar reduction, inverse construction, and special-function solutions used in the broader multimode setting. Their integrability is not itself a new result.
 
-We introduce the category of log-augmented polynomial systems to describe polynomial mode equations whose scalar generating equations retain logarithmic terms. The scalar equations belong to a broader class of rational functions augmented by powers of a logarithm, which also includes systems with rational mode equations. A useful form is
+The scalar equations considered in this section are rational functions augmented by powers of a logarithm. A useful form is
 \begin{equation}
     \rho'(z)^2=R_1(\rho(z))+R_2(\rho(z))\bigl[\log R_3(\rho(z))\bigr]^m,
     \qquad m\in\mathbb Z,
     \label{eq:log-augmented-scalar}
 \end{equation}
-where $R_1,R_2,R_3$ are fixed rational functions of their scalar argument and $m$ is a constant integer. More generally, several logarithmic powers may occur together. We work locally on consistent logarithmic branches, away from poles and other singularities. Such equations can arise in the Hamiltonian framework considered here when logarithmic terms $[\log \mathcal R(x_1,\ldots,x_N)]^M$ are combined with rational functions of the modal powers $x_j=u_jv_j$ and the weighted products $U=\prod_j u_j^{\beta_j}$, $V=\prod_j v_j^{\beta_j}$, for choices compatible with the scalar reduction. The Hamiltonian exponent $M$ need not equal $m$: squaring or eliminating the mode products can generate mixed logarithmic powers.
+where $R_1,R_2,R_3$ are fixed rational functions of their scalar argument and $m$ is a constant integer. More generally, several logarithmic powers may occur together. We work locally on consistent logarithmic branches, away from poles and other singularities.
 
-These systems are interesting because their equations of motion can be polynomial or rational even though their scalar reductions contain logarithms. Differentiation of logarithmic Hamiltonian terms produces rational expressions, while the zero-energy relation can eliminate remaining logarithms from the mode equations. The logarithmic dependence nevertheless persists in the conserved relation and reappears in the scalar equation for $\rho$. Thus, unlike the systems in Section~\ref{sec:elliptic-examples}, polynomial mode equations here need not imply an elliptic or hyperelliptic scalar reduction: the logarithmic terms generally prevent the reduced relation from defining an algebraic curve. The examples below illustrate how this structure can remain hidden in otherwise familiar-looking polynomial systems.
+\begin{definition}[Log-augmented systems]
+\label{def:log-augmented}
+Consider a system of ordinary differential equations that is related, through a local change of dependent variables and possibly of the independent variable, to Hamilton's equations for a Hamiltonian of the form \eqref{eq:Hamiltonian} on a selected level of $H$ and of the intermodal invariants. The system is \emph{log-augmented} if the associated scalar equation \eqref{eq:drho-sqrd-ham} has the form \eqref{eq:log-augmented-scalar}, or more generally is a rational function of $\rho$ plus finitely many terms of the form $R_2(\rho)[\log R_3(\rho)]^m$, with at least one logarithmic term not identically zero. A log-augmented system is a \emph{log-augmented polynomial system} if its equations are polynomial in its dependent variables, and a \emph{log-augmented rational system} if they are rational.
+\end{definition}
+
+Such equations can arise from Hamiltonians of the form \eqref{eq:Hamiltonian} when logarithmic terms $[\log \mathcal R(x_1,\ldots,x_N)]^M$ are combined with rational functions of the modal powers $x_j=u_jv_j$ and the weighted products $U=\prod_j u_j^{\beta_j}$, $V=\prod_j v_j^{\beta_j}$, for choices compatible with the scalar reduction. The Hamiltonian exponent $M$ need not equal $m$: squaring or eliminating the mode products can generate mixed logarithmic powers.
+
+These systems are interesting because their equations of motion can be polynomial or rational even though their scalar reductions contain logarithms. Differentiation of logarithmic Hamiltonian terms produces rational expressions, while the zero-energy relation can eliminate remaining logarithms from the mode equations. The logarithmic dependence nevertheless persists in the conserved relation and reappears in the scalar equation for $\rho$. Thus, unlike the systems in Section~\ref{sec:elliptic-examples}, polynomial mode equations here need not imply an elliptic or hyperelliptic scalar reduction: the logarithmic terms generally prevent the reduced relation from defining an algebraic curve. Examples~\ref{ex:sergyeyev}--\ref{ex:two-mode-log} illustrate how this structure can remain hidden in otherwise familiar-looking polynomial systems.
 
 We first present an $m=1$ reduction of a polynomial system considered by Sergyeyev \cite{sergyeyevCouplingConstantMetamorphosis2012} and a separate rational-coefficient equation with an explicit Lambert $W$ solution. We then consider four systems involving squared logarithmic expressions, possibly with shifted or rescaled arguments and lower logarithmic powers after expansion.
 
 \subsection{First-power logarithmic terms: \texorpdfstring{$m=1$}{m=1}}
 \label{sec:log-linear-examples}
 
-\subsubsection{A polynomial system considered by Sergyeyev}
-\label{sec:sergyeyev-log-example}
-
+\begin{example}[A polynomial system considered by Sergyeyev]
+\label{ex:sergyeyev}
 In Example 2 of \cite{sergyeyevCouplingConstantMetamorphosis2012}, Sergyeyev applies coupling constant metamorphosis to a system attributed to Goriely and obtains the polynomial system for $X(z),Y(z),Z(z)$, with constant parameter $b$:
 \begin{align}
     X'&=-2X^2+2Z, & Y'&=-3XY, & Z'&=-2XZ+2X^3+6bX.
@@ -536,7 +593,7 @@ Choose its local branch so that $g(uv)=v-u$ on the conserved surface, away from 
     \right].
     \label{eq:sergyeyev-power-hamiltonian}
 \end{equation}
-On $H=0$, its canonical equations reproduce the transformed $(X,Z)$ subsystem in the original independent variable $z$. The remaining variable is recovered from $Y^2=(uv+b)/I$ with a consistent branch. We give this Hamiltonian representation for completeness of the examples; we make no particular claim that it offers an advantage over Sergyeyev's original formulation (beyond its symmetry in $u,v$).
+On $H=0$, its canonical equations reproduce the transformed $(X,Z)$ subsystem in the original independent variable $z$. The remaining variable is recovered from $Y^2=(uv+b)/I$ with a consistent branch. We give this Hamiltonian representation for completeness of the examples, and make no particular claim that it offers an advantage over Sergyeyev's original formulation (beyond its symmetry in $u,v$).
 
 In the original variable $z$, direct differentiation gives $(uv)'=-3(uv+b)(u+v)$. Our one-mode convention with $\beta_1=2$ fixes $\gamma_1=0$ and hence
 \begin{equation}
@@ -550,11 +607,11 @@ Using the first integral to eliminate $(u+v)^2$ then gives Sergyeyev's equation
     \label{eq:sergyeyev-log-scalar}
 \end{equation}
 This is an $m=1$ member of \eqref{eq:log-augmented-scalar}, with polynomial $R_1,R_2$ and $R_3(\rho)=(b-2\rho)/I$, retaining the canonical modal-power coordinate $\rho$ and the original independent variable $z$.
+\end{example}
 
-\subsubsection{An explicit Lambert \texorpdfstring{$W$}{W} example}
-\label{sec:lambert-log-example}
-
-Independently of the preceding system, let $a$ be a nonzero constant and consider the rational-coefficient equation for $\rho(z)$
+\begin{example}[An explicit Lambert \texorpdfstring{$W$}{W} example]
+\label{ex:lambert-log}
+Independently of Example~\ref{ex:sergyeyev}, let $a$ be a nonzero constant and consider the rational-coefficient equation for $\rho(z)$
 \begin{equation}
     \rho'^2=\frac{4\rho^2}{(a\rho-1)^2}\left(a\rho-\log \rho\right),
     \qquad a\ne0.
@@ -573,7 +630,7 @@ where $z_0$ is a constant of integration, $k$ is a fixed branch index, and $W_k$
 \end{equation}
 which verify \eqref{eq:lambert-log-rational-ode}. The logarithmic branch is chosen to satisfy the first identity, and the formula is used locally away from $a\rho=1$ and other branch singularities.
 
-This scalar equation also supplies an explicit one-mode Hamiltonian example. With $\rho=-uv$, consider
+This scalar equation also supplies an explicit one-mode log-augmented rational system, in the sense of Definition~\ref{def:log-augmented}. With $\rho=-uv$, consider
 \begin{equation}
     H(u,v)=\frac{\sqrt a\,uv}{1+a uv}
        \left[u+v-2\sqrt{-\frac{\log(-uv)}a}\right].
@@ -601,6 +658,7 @@ Indeed, the rational system gives $(u-v)'=2/\sqrt a$ and conserves
     \label{eq:lambert-log-mode-integral}
 \end{equation}
 Its zero level yields $a\rho-\log\rho=(z-z_0)^2$, recovering the stated Lambert-$W$ solution. Roots and logarithms are chosen consistently with the selected $H=0$ branch, away from $uv(1+a uv)(u+v)=0$.
+\end{example}
 
 \subsection{Squared logarithmic terms: \texorpdfstring{$m=2$}{m=2}}
 \label{sec:log-quadratic-examples}
@@ -639,10 +697,10 @@ We refer to \eqref{eq:log-weierstrass-normal} as the logarithmically deformed We
     +
     c_5\xi^2\log^2\xi. \label{eq:log-weierstrass-reciprocal}
 \end{equation}
-We will show that the Lotka--Volterra model, a parity-time symmetric dimer, and two further mode systems are related through special or degenerate cases of these equations. These equations also admit a local representation through a Weierstrass function after reparameterisation, as detailed in the supplementary computational notebooks. The reparameterisation requires inversion of a generally nonelliptic integral, so this representation does not make the solutions elliptic functions of the original independent variable.
+Examples~\ref{ex:lotka-volterra}--\ref{ex:two-mode-log} show that the Lotka--Volterra model, a parity-time symmetric dimer, and two further mode systems are related through special or degenerate cases of these equations. These equations also admit a local representation through a Weierstrass function after reparameterisation, as detailed in the supplementary computational notebooks. The reparameterisation requires inversion of a generally nonelliptic integral, so this representation does not make the solutions elliptic functions of the original independent variable.
 
-\subsubsection{The Lotka--Volterra model}
-
+\begin{example}[The Lotka--Volterra model]
+\label{ex:lotka-volterra}
 Let $\widehat u(z),\widehat v(z)$ satisfy the two-species Lotka--Volterra equations. The parameters $\alpha,\beta,\kappa,\delta$ are constant, and we use the sign convention
 \begin{align}
     \widehat{u}' &= \alpha\widehat{u}-\delta\widehat{u}\widehat{v}, \notag \\
@@ -705,17 +763,18 @@ Our convention $\sum_{j=1}^{N}\gamma_j=0$ fixes the additive freedom in $\rho$. 
     \rho^2\left(K-\alpha\log\rho\right)^2. \label{eq:rho-lotka-volterra}
 \end{equation}
 For $\alpha\ne0$, this is a special case of \eqref{eq:log-weierstrass-normal}: one may take $g_2=g_3=c_6=0$, $c_5=\alpha^2$, and choose the scale inside the logarithm so that $c_0=4e^{K/\alpha}$.
+\end{example}
 
-\subsubsection{A parity-time symmetric dimer}
-
-Ramezani et al. \cite{ramezaniUnidirectionalNonlinearPTsymmetric2010} study a nonlinear optical dimer with balanced gain and loss and cubic Kerr nonlinearity. Its polynomial mode equations conceal the inverse-trigonometric conservation law that produces the logarithmic scalar reduction below. We treat $\psi_1(z),\psi_2(z),\widetilde\psi_1(z),\widetilde\psi_2(z)$ as four independent complex variables: the tilde labels a separate variable and does not denote complex conjugation. With constant parameters $\chi,\kappa$, the complexified equations are:
+\begin{example}[A parity-time symmetric dimer]
+\label{ex:pt-dimer}
+Ramezani et al. \cite{ramezaniUnidirectionalNonlinearPTsymmetric2010} study a nonlinear optical dimer with balanced gain and loss and cubic Kerr nonlinearity. Its polynomial mode equations conceal the inverse-trigonometric conservation law that produces the logarithmic scalar reduction \eqref{eq:rho-ramezani}. We treat $\psi_1(z),\psi_2(z),\widetilde\psi_1(z),\widetilde\psi_2(z)$ as four independent complex variables: the tilde labels a separate variable and does not denote complex conjugation. With constant parameters $\chi,\kappa$, the complexified equations are:
 \begin{align}
     \psi_1' &= \mathrm{i}\chi\psi_1^2\widetilde{\psi}_1+\kappa\psi_1+\mathrm{i}\psi_2, \notag \\
     \psi_2' &= \mathrm{i}\chi\psi_2^2\widetilde{\psi}_2-\kappa\psi_2+\mathrm{i}\psi_1, \notag \\
     \widetilde{\psi}_1' &= -\mathrm{i}\chi\psi_1\widetilde{\psi}_1^2+\kappa\widetilde{\psi}_1-\mathrm{i}\widetilde{\psi}_2, \notag \\
     \widetilde{\psi}_2' &= -\mathrm{i}\chi\psi_2\widetilde{\psi}_2^2-\kappa\widetilde{\psi}_2-\mathrm{i}\widetilde{\psi}_1. \label{eq:ramezani-system}
 \end{align}
-The physical dimer is recovered by $\widetilde\psi_j=\psi_j^*$; $\chi$ is the Kerr coefficient and $\kappa$ the balanced gain/loss coefficient, with the linear coupling normalized to unity.
+The physical dimer is recovered by $\widetilde\psi_j=\psi_j^*$. Here $\chi$ is the Kerr coefficient and $\kappa$ the balanced gain/loss coefficient, with the linear coupling normalized to unity.
 Introduce the complex Stokes variables $S_0(z),S_1(z),S_2(z)\in\mathbb C$, which become real on the physical conjugate restriction:
 \begin{align}
     S_0
@@ -761,7 +820,7 @@ In the notation used here, the first integrals of \cite{ramezaniUnidirectionalNo
     \right).
     \label{eq:ramezani-original-integrals}
 \end{align}
-For real variables, the principal inverse-sine expression generally requires $C\chi S_2<0$ for conservation; extension beyond this sign domain requires continuation of its branch. The cited paper specifies initial data and signed values of $C$, but does not state this branch restriction explicitly. The arctangent form likewise requires a continued angle. For the complexified system, a logarithmic representation makes the conservation law more direct:
+For real variables, the principal inverse-sine expression generally requires $C\chi S_2<0$ for conservation, and extension beyond this sign domain requires continuation of its branch. The cited paper specifies initial data and signed values of $C$, but does not state this branch restriction explicitly. The arctangent form likewise requires a continued angle. For the complexified system, a logarithmic representation makes the conservation law more direct:
 \begin{align}
     C^2
     &=
@@ -784,7 +843,7 @@ For real variables, the principal inverse-sine expression generally requires $C\
     \right).
     \label{eq:ramezani-log-integrals}
 \end{align}
-With compatible branches, \eqref{eq:ramezani-log-integrals} recovers the local inverse-trigonometric forms in \eqref{eq:ramezani-original-integrals}. Direct differentiation gives $J\,'=0$ for the complexified equations wherever the logarithmic expression is defined, without the real sign restriction above; the logarithm must be continued along the trajectory rather than reset to its principal branch. In its logarithmic form, $J$ has the same structure as the Lotka--Volterra conservation law: a sum of modal powers together with a logarithm.
+With compatible branches, \eqref{eq:ramezani-log-integrals} recovers the local inverse-trigonometric forms in \eqref{eq:ramezani-original-integrals}. Direct differentiation gives $J\,'=0$ for the complexified equations wherever the logarithmic expression is defined, without the real sign restriction $C\chi S_2<0$. The logarithm must, however, be continued along the trajectory rather than reset to its principal branch. In its logarithmic form, $J$ has the same structure as the Lotka--Volterra conservation law: a sum of modal powers together with a logarithm.
 
 We now relate \eqref{eq:ramezani-system} to a canonical Hamiltonian in the coordinates of the present theory. For one choice of the square-root branch, introduce canonical modes $u_j(z),v_j(z)$, $j=1,2$, and consider the $N=2$, $\beta_1=\beta_2=1$ Hamiltonian
 \begin{multline}
@@ -885,11 +944,12 @@ this becomes
     4\kappa^2w^2\log^2\left(\frac{w}{A}\right), \label{eq:ramezani-log-weierstrass}
 \end{equation}
 which is again of the form \eqref{eq:log-weierstrass-factorised}, up to a constant rescaling of its argument.
+\end{example}
 
 The connection between \eqref{eq:rho-lotka-volterra}, \eqref{eq:rho-ramezani}, and the logarithmically deformed Weierstrass equation suggests further mode systems of the same type.
 
-\subsubsection{A three-mode logarithmic system}
-
+\begin{example}[A three-mode logarithmic system]
+\label{ex:three-mode-log}
 Take $N=3$, $\beta_j=1$, and modes $u_j(z),v_j(z)$ with modal powers $x_j(z)=u_j(z)v_j(z)$. Let $a_0,a_1,a_2,a_3$ be constants, and define
 \begin{equation}
     \rho
@@ -1076,10 +1136,11 @@ The intermodal power laws become
     =
     \gamma_1-\gamma_3.
 \end{align}
+\end{example}
 
-\subsubsection{A two-mode logarithmic system}
-
-For a second example, take $N=2$, $\beta_1=\beta_2=1$, modes $u_1(z),u_2(z),v_1(z),v_2(z)$, and constant parameters $a_0,a_1,a_2$. Define the canonical Hamiltonian
+\begin{example}[A two-mode logarithmic system]
+\label{ex:two-mode-log}
+Take $N=2$, $\beta_1=\beta_2=1$, modes $u_1(z)$, $u_2(z)$, $v_1(z)$, $v_2(z)$, and constant parameters $a_0,a_1,a_2$. Define the canonical Hamiltonian
 \begin{equation}
     H_2
     =
@@ -1164,6 +1225,7 @@ equation \eqref{eq:two-mode-log-rho} becomes
     (a_1+a_2)^2w^2\log^2w. \label{eq:two-mode-log-weierstrass}
 \end{equation}
 This is a degenerate case of the factorised form \eqref{eq:log-weierstrass-factorised}, in which one root is taken to infinity with a compensating rescaling of the cubic coefficient.
+\end{example}
 
 These examples show how logarithmic scalar generating equations connect known systems and generate further mode equations. The scalar equation, the canonical coordinates, and the choice of independent variable must all be specified when comparing their solutions.
 
@@ -1178,6 +1240,7 @@ Although any prescribed energy can be represented as zero by an additive shift o
 We first record the correspondence between these equations and a broad family of generally multivalued inverse laws.
 
 \begin{theorem}[Rational generating equations]
+\label{thm:rational-generating}
 Let
 \begin{equation}
     \rho'=f(\rho)=\frac{A(\rho)}{B(\rho)},
@@ -1240,8 +1303,12 @@ For the converse, take a local logarithm of \eqref{eq:extended-lambert-inverse-l
 which is rational in $\rho$.
 \end{proof}
 
-We refer to the generally multivalued local inverses in \eqref{eq:extended-lambert-inverse-law} as extended Lambert--W-type inverse functions.
-The classical Lambert function is recovered by taking $\mathcal{P}(\rho)=\rho$, $\mathcal{R}=0$, $L=1$, $a_1=0$, and $\nu_1=1$, so that \eqref{eq:extended-lambert-inverse-law} reduces to $\rho e^\rho=e^z$ \cite{corlessLambertWFunction1996}; an arbitrary multiplicative factor on the right is equivalent to adding a constant to $\mathcal{P}$.
+\begin{definition}[Extended Lambert--W-type inverse functions]
+\label{def:extended-lambert}
+The generally multivalued local inverses defined by relations of the form \eqref{eq:extended-lambert-inverse-law} are called \emph{extended Lambert--W-type inverse functions}.
+\end{definition}
+
+The classical Lambert function is recovered by taking $\mathcal{P}(\rho)=\rho$, $\mathcal{R}=0$, $L=1$, $a_1=0$, and $\nu_1=1$, so that \eqref{eq:extended-lambert-inverse-law} reduces to $\rho e^\rho=e^z$ \cite{corlessLambertWFunction1996}, and an arbitrary multiplicative factor on the right is equivalent to adding a constant to $\mathcal{P}$.
 The generalised Lambert function of Mez\H{o} and Baricz is also contained in \eqref{eq:extended-lambert-inverse-law}: it corresponds to a linear $\mathcal{P}$, $\mathcal{R}=0$, and integer powers of the linear factors \cite{mezoGeneralizationLambert$W$2015}.
 Castle subsequently allowed arbitrary complex powers of the linear factors and developed Taylor series for the resulting inverse functions \cite{castleTaylorSeriesGeneralized2018}.
 For this subfamily, a Taylor series $w(Z)=\sum_{n=0}^{\infty}b_nZ^n$ for the inverse function gives the corresponding solution of the rational equation as
@@ -1252,22 +1319,30 @@ For this subfamily, a Taylor series $w(Z)=\sum_{n=0}^{\infty}b_nZ^n$ for the inv
 \end{equation}
 where the series is used within its domain of convergence.
 The further inclusion of a general polynomial $\mathcal{P}$ and rational principal parts $\mathcal{R}$ in the exponential is what permits the partial-fraction expansion of an arbitrary rational equation to be represented by \eqref{eq:extended-lambert-inverse-law}.
-This family is not intended to include every inverse function that has been described as a generalisation of Lambert $W$; Section~S1.1 of the Supplementary Material considers a different extension based on inverse spherical Bessel functions.
+This family is not intended to include every inverse function that has been described as a generalisation of Lambert $W$. Section~S1.1 of the Supplementary Material considers a different extension based on inverse spherical Bessel functions.
 As elsewhere in this paper, the logarithms, powers, and inverse functions are understood locally with branches fixed by the initial condition.
-Zeros of $f$ also give constant solutions of \eqref{eq:rational-generating-ode}; these are separate from the nonconstant locally invertible solutions described by the theorem.
+Zeros of $f$ also give constant solutions of \eqref{eq:rational-generating-ode}, which are separate from the nonconstant locally invertible solutions described by Theorem~\ref{thm:rational-generating}.
 
-A first consequence is that rational functions of $\rho(z)$ have elementary antiderivatives along a solution of \eqref{eq:rational-generating-ode}.
-Indeed, if $G$ is rational, then
+\begin{corollary}[Elementary quadratures]
+\label{cor:elementary-quadratures}
+Let $\rho$ be a nonconstant solution of \eqref{eq:rational-generating-ode}, and let $G$ be a rational function. Then, locally, $\int G(\rho(z))\,dz$ is the sum of a rational function of $\rho(z)$ and a linear combination of logarithms of linear functions of $\rho(z)$.
+\end{corollary}
+
+\begin{proof}
+Along the solution, $dz=d\rho/f(\rho)$, so
 \begin{equation}
     \int G(\rho(z))\,dz
     =\int \frac{G(\rho)}{f(\rho)}\,d\rho,
     \label{eq:rational-rho-quadrature}
 \end{equation}
-and the integrand on the right is rational.
-Over $\mathbb{C}$ the result is therefore a sum of a rational function of $\rho$ and logarithms of linear functions of $\rho$.
+and the integrand on the right is rational. Its partial-fraction expansion over $\mathbb{C}$ integrates termwise to the stated form.
+\end{proof}
+
 This is particularly useful when solving the integrable systems generated in this way: once $\rho(z)$ is known, any rational functions of $\rho$ that occur in the remaining separated mode equations can be integrated explicitly in elementary form.
 
-Rationality of the reconstruction integrands is a sufficient condition, not an automatic consequence of rational $F$ and $P$.
+\begin{remark}[Algebraic reconstruction integrands]
+\label{rem:algebraic-reconstruction}
+Rationality of the reconstruction integrands is a sufficient condition for Corollary~\ref{cor:elementary-quadratures} to apply to the modes, not an automatic consequence of rational $F$ and $P$.
 To see the distinction, write $x_j=\gamma_j-\beta_j\rho$, $p(\rho)=P(x(\rho))$, and $q(\rho)=Q(x(\rho))$, and select the branch $\rho'=f(\rho)=F(x(\rho))$.
 Combining \eqref{eq:eoms-rho-only} with $Q^2=F^2+4P^2R$ gives
 \begin{equation}
@@ -1282,10 +1357,17 @@ where the partial derivatives are evaluated on the conserved power line, after d
 For rational $F,P$, the numerator is rational in $\rho$, but $q(\rho)$ is generally a square root of a rational function.
 The resulting algebraic differentials can therefore require Abelian integrals on the associated normalized algebraic curve, including elliptic or hyperelliptic integrals when the curve has positive genus.
 In particular, elementary integration of the scalar clock does not imply elementary reconstruction of every mode.
-The example below makes this distinction explicit with first-kind elliptic integrals whose arguments depend on ordinary Lambert $W$.
+Example~\ref{ex:lambert-elliptic} makes this distinction explicit with first-kind elliptic integrals whose arguments depend on ordinary Lambert $W$.
+\end{remark}
 
-There is also a direct consequence for the coupled systems constructed above: rational choices of $F$ and $P$ generate coupled first-order equations that are rational in the modes.
-Suppose that $F(x_1,\dots,x_N)$ in \eqref{eq:f-F} and the freely chosen function $P(x_1,\dots,x_N)$ are rational.
+There is also a direct consequence for the coupled systems constructed in Proposition~\ref{prop:inverse-construction}.
+
+\begin{corollary}[Rational mode equations]
+\label{cor:rational-mode-equations}
+In Proposition~\ref{prop:inverse-construction}, suppose that $F$ and the freely chosen function $P$ are rational. Then, on any regular part of $H=0$, Hamilton's equations are equivalent to a system of rational ordinary differential equations for $u_j,v_j$.
+\end{corollary}
+
+\begin{proof}
 Since the $\beta_j$ are integers, $R=\prod_m x_m^{\beta_m}$ and the modal products $\prod_m u_m^{\beta_m}$ and $\prod_m v_m^{\beta_m}$ are rational functions of the modes.
 Although $Q$ in \eqref{eq:Q-F-P-R} need not itself be rational away from the chosen energy level, on $H=0$ we have
 \begin{equation}
@@ -1296,12 +1378,17 @@ Although $Q$ in \eqref{eq:Q-F-P-R} need not itself be rational away from the cho
     \right).
     \label{eq:rational-system-Q-on-H-zero}
 \end{equation}
-Using \eqref{eq:rational-system-Q-on-H-zero} to remove the square root from the equations obtained through \eqref{eq:Q-F-P-R}, we obtain on any regular part of $H=0$ a system of rational ordinary differential equations for $u_j,v_j$.
-This implication is only in one direction: a coupled system that is rational or polynomial in the modes need not have a rational generating function $f(\rho)$ and therefore need not be solved by the inverse functions in \eqref{eq:extended-lambert-inverse-law}.
+Using \eqref{eq:rational-system-Q-on-H-zero} to remove the square root from the equations obtained through \eqref{eq:Q-F-P-R} gives the stated rational system.
+\end{proof}
+
+The implication in Corollary~\ref{cor:rational-mode-equations} is only in one direction: a coupled system that is rational or polynomial in the modes need not have a rational generating function $f(\rho)$ and therefore need not be solved by the inverse functions in \eqref{eq:extended-lambert-inverse-law}.
 The elliptic systems in Section \ref{sec:elliptic-examples} provide immediate examples: their mode equations may be polynomial even though $f(\rho)^2$, rather than $f(\rho)$ itself, is polynomial, and their solutions are generally elliptic functions.
 
 Finally, any such finite rational system may be reduced locally to a polynomial system by a further change of parameter.
-Collecting all denominators, write the restricted equations as
+
+\begin{corollary}[Polynomial reparameterisation]
+\label{cor:polynomial-reparameterisation}
+Suppose that the equations of Corollary~\ref{cor:rational-mode-equations} are written over a common denominator as
 \begin{equation}
     \frac{dy_a}{dz}=\frac{A_a(y)}{D(y)},
     \qquad
@@ -1309,24 +1396,20 @@ Collecting all denominators, write the restricted equations as
     \qquad a=1,\dots,2N,
     \label{eq:rational-system-common-denominator}
 \end{equation}
-where the $A_a$ and $D$ are polynomials.
-On a region where $D(y)\ne0$, define
-\begin{equation}
-    \frac{d\xi}{dz}=\frac{1}{D(y(z))}.
-\end{equation}
-It then follows that
-\begin{equation}
-    \frac{dy_a}{d\xi}=A_a(y),
-\end{equation}
-so the rational and polynomial systems trace the same local solution curves with different parametrisations.
+where the $A_a$ and $D$ are polynomials. On a region where $D(y)\ne0$, the change of parameter $d\xi/dz=1/D(y(z))$ gives the polynomial system $dy_a/d\xi=A_a(y)$, whose solutions trace the same local curves. On $H=0$, the product $DH$ is a Hamiltonian for this polynomial system.
+\end{corollary}
+
+\begin{proof}
+The chain rule gives $dy_a/d\xi=D\,dy_a/dz=A_a(y)$.
 This is the same Hamiltonian multiplication and time-reparameterisation mechanism as in Lemma \ref{lem:common-modal-power-factor}, applied in the opposite direction.
-Multiplying $H$ by the denominator $D$ gives a Hamiltonian for the reparameterised polynomial equations on $H=0$, since the additional terms produced by the product rule are proportional to $H$ and vanish there.
+The additional terms produced by the product rule in Hamilton's equations for $DH$ are proportional to $H$ and vanish on $H=0$.
+\end{proof}
+
 In particular, using a common modal-power denominator $D_0$ for the rational functions $F$ and $P$ gives a corresponding Kummer-type Hamiltonian with the polynomial functions $D_0F$ and $D_0P$.
-An additional factor depending separately on the modes, i.e. not just mode powers, may be needed to clear every denominator in the coupled equations; the resulting Hamiltonian remains canonical on the chosen level set but need not retain the Kummer-type form away from it.
+An additional factor depending separately on the modes, i.e. not just mode powers, may be needed to clear every denominator in the coupled equations. The resulting Hamiltonian remains canonical on the chosen level set but need not retain the Kummer-type form away from it.
 
-\subsection{Lambert--\texorpdfstring{$W$}{W} modal powers and elliptic mode reconstruction}
-\label{sec:lambert-elliptic-modes}
-
+\begin{example}[Lambert--\texorpdfstring{$W$}{W} modal powers and elliptic mode reconstruction]
+\label{ex:lambert-elliptic}
 Take $N=2$, $(\beta_1,\beta_2)=(1,2)$, and choose the simple rational functions
 \begin{equation}
     F(x_1,x_2)=\frac{x_1}{1+x_2},\qquad
@@ -1443,7 +1526,8 @@ The elementary phase factor is algebraic, since
 It is noteworthy that the seemingly simple rational mode equations in \eqref{eq:lambert-elliptic-rational-modes} admit exact analytic solutions combining Lambert $W$ with elliptic integrals.
 Each amplitude is an algebraic factor times an exponential of a first-kind elliptic integral with Lambert--$W$ arguments.
 The elliptic curve enters through mode reconstruction, while Lambert $W$ determines the modal powers.
-These formulas apply to the selected component of $H=0$ and the stated intermodal invariant; the same Lambert law is not asserted at other energies.
+These formulas apply to the selected component of $H=0$ and the stated intermodal invariant. The same Lambert law is not asserted at other energies.
+\end{example}
 
 Figure~\ref{fig:lambert-elliptic-modes} compares \eqref{eq:lambert-elliptic-mode-solutions} with independent integration of the original Hamilton equations from \eqref{eq:lambert-elliptic-hamiltonian}, before the zero-energy simplification.
 For this comparison we set
@@ -1452,7 +1536,7 @@ The maximum absolute discrepancy among the four modes over the plotted interval 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/lambert_elliptic_modes.pdf}
-    \caption{Lambert--$W$ modal powers with first-kind elliptic mode reconstruction. Lines show \eqref{eq:lambert-elliptic-mode-solutions}; open circles ($j=1$, solid lines) and squares ($j=2$, dashed lines) show numerical integration of the full Hamilton equations. Parameters are $\gamma_1=-4/3$ and $\rho_0=-10/3$, with $u_1(0)=6/5$, $u_2(0)=\sqrt{40/3}$, $v_1(0)=5/3$, and $v_2(0)=8/\sqrt{40/3}$. Integration uses DOP853 with relative tolerance $2\times10^{-12}$, absolute tolerance $2\times10^{-14}$, and maximum step $0.15$.}
+    \caption{Lambert--$W$ modal powers with first-kind elliptic mode reconstruction. Lines show \eqref{eq:lambert-elliptic-mode-solutions}, and open circles ($j=1$, solid lines) and squares ($j=2$, dashed lines) show numerical integration of the full Hamilton equations. Parameters are $\gamma_1=-4/3$ and $\rho_0=-10/3$, with $u_1(0)=6/5$, $u_2(0)=\sqrt{40/3}$, $v_1(0)=5/3$, and $v_2(0)=8/\sqrt{40/3}$. Integration uses DOP853 with relative tolerance $2\times10^{-12}$, absolute tolerance $2\times10^{-14}$, and maximum step $0.15$.}
     \label{fig:lambert-elliptic-modes}
 \end{figure}
 
@@ -1477,9 +1561,11 @@ The familiar theta-constant representation is
     =-\frac{\vartheta_4(\tau)^4}{\vartheta_3(\tau)^4}.
     \label{eq:modular-lambda-theta}
 \end{equation}
-Here and below the theta constants have nome $q=e^{i\pi\tau}$.
-This example is useful because the generating equation is classical and explicitly solvable, while the resulting functions $P$ and $Q$ are non-polynomial functions of the modal powers.
+Throughout Section~\ref{sec:modular-example}, the theta constants have nome $q=e^{i\pi\tau}$.
+This construction is useful because the generating equation is classical and explicitly solvable, while the resulting functions $P$ and $Q$ are non-polynomial functions of the modal powers.
 
+\begin{example}[The modular $\lambda$ system]
+\label{ex:modular-lambda}
 Take $N=2$ and $\beta_1=\beta_2=2$, and write
 \begin{equation}
     x_1=u_1v_1,
@@ -1636,8 +1722,8 @@ Integrating the phase equations gives
 \end{align}
 where $\alpha_1$ and $\alpha_2$ are non-zero constants.
 Combining \eqref{eq:modular-lambda-mode-ratios} with \eqref{eq:modular-lambda-modal-powers} yields
-the following lambda-function and theta-constant forms.
-To keep the display readable, every occurrence of $\lambda$ and $\vartheta_j$ in this equation is evaluated at $\tau-\tau_0$:
+the lambda-function and theta-constant forms in \eqref{eq:modular-lambda-mode-solutions}.
+To keep the display readable, every occurrence of $\lambda$ and $\vartheta_j$ in \eqref{eq:modular-lambda-mode-solutions} is evaluated at $\tau-\tau_0$:
 \begin{align}
     u_1^2
     &=\alpha_1\lambda
@@ -1702,17 +1788,7 @@ where every theta constant in \eqref{eq:modular-lambda-half-integer-solutions} i
 The roles of the parameters are now transparent.
 The constant $\tau_0$ translates the modular solution and is fixed by the initial modal powers.
 The parameter $a_0$ controls the opposite phase contributions in the two modes but does not alter their powers on the invariant manifold \eqref{eq:modular-lambda-gamma-values}.
-The parameter $a_2$ weights the two quartic combinations in the Hamiltonian and, on $H=0$, fixes the product $\alpha_1\alpha_2$ through \eqref{eq:modular-lambda-a2-condition}; the separate values of $\alpha_1$ and $\alpha_2$ determine the distribution between each mode and its Hamiltonian conjugate.
-
-Figure \ref{fig:modular-lambda-example} compares \eqref{eq:modular-lambda-half-integer-solutions} with an independent numerical integration of the original Hamilton equations, before making the $H=0$ simplification used in \eqref{eq:modular-lambda-coupled-system}.
-The elliptic-integral argument in the numerical system is calculated directly from the evolving modal powers, rather than from the modular lambda function.
-The numerical values satisfy $\alpha_1\alpha_2=\coth(a_2/2)=2$ and therefore select this same component of $H=0$.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/quartic_two_mode_validation.pdf}
-    \caption{Comparison of the analytic theta-constant solutions (lines) with direct numerical integration of the original Hamilton equations (markers). The parameters are $a_0=1/2$, $a_2=\log 3$, $\alpha_1=1$, $\alpha_2=2$, and $\tau_0=-i$, so that $\alpha_1\alpha_2=\coth(a_2/2)$. Numerical integration uses SciPy \texttt{solve\_ivp} with DOP853, relative tolerance $10^{-10}$ and absolute tolerance $10^{-12}$.}
-    \label{fig:modular-lambda-example}
-\end{figure}
+The parameter $a_2$ weights the two quartic combinations in the Hamiltonian and, on $H=0$, fixes the product $\alpha_1\alpha_2$ through \eqref{eq:modular-lambda-a2-condition}. The separate values of $\alpha_1$ and $\alpha_2$ determine the distribution between each mode and its Hamiltonian conjugate.
 
 Finally, the construction has a direct relation to the Darboux--Halphen system.
 With primes denoting differentiation with respect to $\tau$, we use the convention
@@ -1760,7 +1836,34 @@ More directly, the map may be written entirely in terms of the modal powers and 
 This form holds for every value of $a_0$, since $a_0$ changes the ratios $u_j/v_j$ but not the modal powers $u_jv_j$.
 In particular, when $a_0=0$, equation \eqref{eq:modular-lambda-mode-ratios} gives $u_j/v_j=\alpha_j$.
 There is then no nontrivial phase evolution and $v_j=\alpha_j^{-1}u_j$, so the distinction between each mode and its Hamiltonian conjugate reduces to a constant rescaling.
-The Darboux--Halphen connection is therefore inherited from the generating equation; the focus here is the new canonical two-mode system and its exact theta-constant solutions.
+The Darboux--Halphen connection is therefore inherited from the generating equation.
+\end{example}
+
+The new canonical two-mode system of Example~\ref{ex:modular-lambda} and its exact theta-constant solutions are collected in the following proposition.
+
+\begin{proposition}[Theta-constant solutions of the modular $\lambda$ system]
+\label{prop:modular-lambda}
+Let $a_0,a_2\in\mathbb C$ with $\sinh(a_2)\ne0$, and consider Hamilton's equations for \eqref{eq:modular-lambda-Hamiltonian} on the invariant manifold \eqref{eq:modular-lambda-gamma-values} and on the component of $H=0$ for which $u_1u_2/(v_1v_2)=\coth(a_2/2)$. Locally, with consistent branches, every solution along which $\rho$ is nonconstant satisfies the following.
+\begin{enumerate}[label=(\roman*)]
+    \item The modal powers are given by \eqref{eq:modular-lambda-modal-powers}, with $\tau_0$ determined by \eqref{eq:modular-lambda-tau0}.
+    \item The modes are given by \eqref{eq:modular-lambda-mode-solutions}, with nonzero constants $\alpha_1,\alpha_2$ satisfying $\alpha_1\alpha_2=\coth(a_2/2)$.
+    \item The functions $h_1,h_2,h_3$ defined from the modal powers by \eqref{eq:modular-mode-power-DH-map} satisfy the Darboux--Halphen system \eqref{eq:Darboux-Halphen-system}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) follows from the scalar equation \eqref{eq:modular-lambda-rho-ode} and the substitution \eqref{eq:modular-lambda-rho-solution}. Part (ii) follows from integrating the phase equations to \eqref{eq:modular-lambda-mode-ratios} and combining with part (i), with the constraint on $\alpha_1\alpha_2$ obtained from \eqref{eq:modular-lambda-a2-condition} on the selected component. Part (iii) follows from part (i) and the map \eqref{eq:modular-lambda-DH-map} \cite{moralesManifoldWaysDarbouxHalphen2018}.
+\end{proof}
+
+Figure \ref{fig:modular-lambda-example} compares \eqref{eq:modular-lambda-half-integer-solutions} with an independent numerical integration of the original Hamilton equations, before making the $H=0$ simplification used in \eqref{eq:modular-lambda-coupled-system}.
+The elliptic-integral argument in the numerical system is calculated directly from the evolving modal powers, rather than from the modular lambda function.
+The numerical values satisfy $\alpha_1\alpha_2=\coth(a_2/2)=2$ and therefore select the component of $H=0$ in Proposition~\ref{prop:modular-lambda}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/quartic_two_mode_validation.pdf}
+    \caption{Comparison of the analytic theta-constant solutions (lines) with direct numerical integration of the original Hamilton equations (markers). The parameters are $a_0=1/2$, $a_2=\log 3$, $\alpha_1=1$, $\alpha_2=2$, and $\tau_0=-i$, so that $\alpha_1\alpha_2=\coth(a_2/2)$. Numerical integration uses SciPy \texttt{solve\_ivp} with DOP853, relative tolerance $10^{-10}$ and absolute tolerance $10^{-12}$.}
+    \label{fig:modular-lambda-example}
+\end{figure}
 
 \section{Discussion}
 \label{sec:conclusion}
@@ -1777,7 +1880,37 @@ In particular, Lemma \ref{lem:common-modal-power-factor} shows that, on $H=0$ an
 This does not remove the freedom associated with prescribing the scalar dynamics in the original variable $z$: the ratio $Q/P$ can still depend on the choice of $P$, and the change of independent variable also depends on that choice.
 A natural classification problem is therefore to determine when different choices of Hamiltonian functions produce systems related by canonical transformations, time reparameterisation, or the solution transformations described here, and which features distinguish the remaining choices.
 
-Prescribed individual modal phases impose an additional compatibility condition in the total-phase construction developed in the Supplementary Material, Section~S1.
+The examples also distinguish the algebraic form of the mode equations from that of their scalar reduction.
+Cubic and quartic scalar polynomials give elliptic curves when nonsingular, while higher-degree squarefree polynomials lead to hyperelliptic curves.
+For smooth odd-degree curves, the companion paper \cite{zotero-item-855} develops local solutions of the polynomial Hamiltonian class using hyperelliptic sigma functions and Abelian integrals, subject to its degree and regularity conditions.
+By contrast, the Lotka--Volterra model and the other log-augmented examples show that polynomial mode equations can retain logarithmic terms in their scalar reductions.
+Thus polynomiality of the coupled equations does not by itself imply elliptic or hyperelliptic dynamics.
+The examples provide several sufficient mechanisms for rational or polynomial mode equations, even when the Hamiltonian contains nonrational functions. A complete characterisation of such Hamiltonians, with the canonical variables and allowed reparameterisations specified, remains open.
+
+The passage from local quadratures to global mode solutions raises a separate set of questions.
+Even when $\rho$ is meromorphic, reconstructing a mode by exponentiating an integral of its logarithmic derivative can introduce branching or nontrivial continuation around closed paths.
+For higher-genus scalar curves, the obstruction already occurs in $\rho(z)$ itself: inversion of the scalar Abelian integral generally produces a function with branching under continuation, rather than a globally meromorphic function of $z$. The individual modes may inherit this branching as well as acquiring further branching through reconstruction.
+It would be valuable to formulate criteria, in terms of the singularities and periods of the reconstruction differentials, for the modes to be single-valued on a specified domain or meromorphic on an appropriate covering surface.
+Such criteria should also clarify continuation through zeros of modal products, where the logarithmic form of the reconstruction equations can become singular even when the original mode equations remain regular.
+
+The non-polynomial examples suggest further constructive questions.
+The modular $\lambda$ example yields theta-constant mode solutions and a direct map to the Darboux--Halphen system, as stated in Proposition~\ref{prop:modular-lambda}.
+Such cases invite a more systematic study of which generating functions permit the reconstruction quadratures to be evaluated within a specified class of special functions.
+In the elliptic setting, the conserved mode-product relations \eqref{eq:-u-v-prod-fs-det} connect with the Frobenius--Stickelberger determinant identity, as developed in the companion papers on four-wave mixing and coherent couplers \cite{heskethFWMWeierstrassElliptic2026,heskethCompleteWeierstrassElliptic2026}.
+The hyperelliptic companion paper relates the corresponding products to \^Onishi's determinant identities and gives a Schur-complement interpretation \cite{zotero-item-855,onishiDETERMINANTEXPRESSIONSHYPERELLIPTIC2005}.
+These connections provide context for the construction but are not developed further here.
+They suggest investigating how the conserved mode products are encoded by identities on the associated curves.
+For nonalgebraic reductions, an analogous description would require structures adapted to the generating functions rather than an assumed algebraic curve.
+
+These questions concern both the scalar equation and its canonical realisations.
+The present construction is local and applies on a selected Hamiltonian level and fixed intermodal invariants, with compatible choices of branches.
+Extending it therefore involves understanding how those local realisations continue, how they vary with the conserved quantities, and which equivalences preserve their reconstruction data.
+This provides a mathematical programme for organising the functional freedom of the Hamiltonian family beyond a list of explicitly solvable examples.
+
+\subsection{Developments in the Supplementary Material}
+\label{sec:supplementary-discussion}
+
+Prescribed individual modal phases impose an additional compatibility condition in the total-phase construction developed in Section~S1 of the Supplementary Material.
 Write the prescribed modes as
 \begin{equation}
     u_j=\sqrt{x_j}\,e^{\theta_j(x)},\qquad
@@ -1794,38 +1927,17 @@ On a nonstationary regular local branch, the Hamiltonian constructed from this t
 \end{equation}
 along the conserved power line.
 With matching initial data, this yields the prescribed modes themselves.
-A symmetric Jacobian of the $\theta_j$ is sufficient; in particular, the condition holds if each $\theta_j$ depends only on $x_j$.
+A symmetric Jacobian of the $\theta_j$ is sufficient. In particular, the condition holds if each $\theta_j$ depends only on $x_j$.
 Otherwise, phase corrections determined by quadrature relate the constructed and prescribed modes while preserving their modal powers and weighted mode products.
-The Supplementary Material gives the construction and correction formulas, and its inverse spherical Bessel example in Section~S1.1 illustrates the compatible case.
+Section~S1 gives the construction and correction formulas. Its inverse spherical Bessel example in Section~S1.1 illustrates the compatible case and provides a further system generated from a locally invertible special function.
 
-The examples also distinguish the algebraic form of the mode equations from that of their scalar reduction.
-Cubic and quartic scalar polynomials give elliptic curves when nonsingular, while higher-degree squarefree polynomials lead to hyperelliptic curves.
-For smooth odd-degree curves, the companion paper \cite{zotero-item-855} develops local solutions of the polynomial Hamiltonian class using hyperelliptic sigma functions and Abelian integrals, subject to its degree and regularity conditions.
-The higher-degree reduction, its $N$-extended Euler specialization, and a one-mode Fermat family with incomplete-beta inversion are developed in Section~S3 of the Supplementary Material.
+Section~S2 gives a direct differential-equation proof of the reconstruction identities in Proposition~\ref{prop:scalar-reduction}, independently of Hamiltonian conservation, and makes the branch and initial-data compatibility conditions explicit.
+
+Section~S3 develops the higher-degree reduction, its $N$-extended Euler specialization, and a one-mode Fermat family with incomplete-beta inversion.
 The Fermat family illustrates why repeated factors require normalization before assigning a genus, and why the differential defining the independent variable must be considered along with the curve.
-By contrast, the Lotka--Volterra model and the other log-augmented examples show that polynomial mode equations can retain logarithmic terms in their scalar reductions.
-Thus polynomiality of the coupled equations does not by itself imply elliptic or hyperelliptic dynamics.
-The examples provide several sufficient mechanisms for rational or polynomial mode equations, even when the Hamiltonian contains nonrational functions. A complete characterisation of such Hamiltonians, with the canonical variables and allowed reparameterisations specified, remains open.
 
-The passage from local quadratures to global mode solutions raises a separate set of questions.
-Even when $\rho$ is meromorphic, reconstructing a mode by exponentiating an integral of its logarithmic derivative can introduce branching or nontrivial continuation around closed paths.
-For higher-genus scalar curves, the obstruction already occurs in $\rho(z)$ itself: inversion of the scalar Abelian integral generally produces a function with branching under continuation, rather than a globally meromorphic function of $z$. The individual modes may inherit this branching as well as acquiring further branching through reconstruction.
-It would be valuable to formulate criteria, in terms of the singularities and periods of the reconstruction differentials, for the modes to be single-valued on a specified domain or meromorphic on an appropriate covering surface.
-Such criteria should also clarify continuation through zeros of modal products, where the logarithmic form of the reconstruction equations can become singular even when the original mode equations remain regular.
-
-The non-polynomial examples suggest further constructive questions.
-The modular $\lambda$ example yields theta-constant mode solutions and a direct map to the Darboux--Halphen system; the inverse spherical Bessel construction in the Supplementary Material provides a further example starting from a locally invertible special function.
-These cases invite a more systematic study of which generating functions permit the reconstruction quadratures to be evaluated within a specified class of special functions.
-In the elliptic setting, the conserved mode-product relations \eqref{eq:-u-v-prod-fs-det} connect with the Frobenius--Stickelberger determinant identity, as developed in the companion papers on four-wave mixing and coherent couplers \cite{heskethFWMWeierstrassElliptic2026,heskethCompleteWeierstrassElliptic2026}.
-The hyperelliptic companion paper relates the corresponding products to \^Onishi's determinant identities and gives a Schur-complement interpretation \cite{zotero-item-855,onishiDETERMINANTEXPRESSIONSHYPERELLIPTIC2005}.
-These connections provide context for the construction but are not developed further here.
-They suggest investigating how the conserved mode products are encoded by identities on the associated curves.
-For nonalgebraic reductions, an analogous description would require structures adapted to the generating functions rather than an assumed algebraic curve.
-
-These questions concern both the scalar equation and its canonical realisations.
-The present construction is local and applies on a selected Hamiltonian level and fixed intermodal invariants, with compatible choices of branches.
-Extending it therefore involves understanding how those local realisations continue, how they vary with the conserved quantities, and which equivalences preserve their reconstruction data.
-This provides a mathematical programme for organising the functional freedom of the Hamiltonian family beyond a list of explicitly solvable examples.
+Section~S4 extends the rational generating-equation construction of Section~\ref{sec:rational-generating-equations} to three canonical mode pairs.
+The modal powers are again explicit in Lambert $W$, while the individual modes admit equivalent third-kind elliptic-integral and Weierstrass sigma-ratio expressions. A rational change of the independent variable gives the quadratic three-wave system.
 
 \section*{Code availability}
 

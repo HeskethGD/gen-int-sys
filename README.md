@@ -28,11 +28,7 @@ To rebuild, install a LaTeX distribution providing `latexmk`, pdfLaTeX and Biber
 latexmk -interaction=nonstopmode -halt-on-error latex/main.tex
 ```
 
-The new output is `latex/build/main.pdf`; auxiliary files are also confined to `latex/build/`. To refresh the supplied snapshot after a successful build:
-
-```sh
-cp latex/build/main.pdf latex/main.pdf
-```
+The build writes the PDF directly to `latex/main.pdf`, and auxiliary files are confined to `latex/build/`.
 
 ## Computational companion
 
