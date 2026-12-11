@@ -9,7 +9,29 @@ __marimo__/
 .env
 .env.*
 latex/build/
+supplementary/build/
 *.synctex.gz
 dist/
 
 notes/
+
+# Local exploratory notebooks, exports and checks.
+experiments/
+
+# Generated LaTeX build files; retain .tex, .bib, .bbx and PDF snapshots.
+*.aux
+*.bbl
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.lof
+*.lot
+*.synctex
+*.dvi
+*.xdv

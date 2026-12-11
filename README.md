@@ -2,9 +2,9 @@
 
 Manuscript and computational companion by Graham Hesketh.
 
-The paper develops a scalar-equation-first construction within a Kummer-type family of canonical Hamiltonian systems. It covers modal-power reduction, reconstruction of individual modes, logarithmic and rational generating equations, incomplete beta inversion, and examples based on inverse spherical Bessel and modular lambda functions.
+The paper develops a scalar-equation-first construction within a Kummer-type family of canonical Hamiltonian systems. It covers modal-power reduction, reconstruction of individual modes, logarithmic and rational generating equations, and examples based on Lambert W and modular lambda functions. The supplementary document develops the total-modal-phase formulation, an inverse spherical Bessel example, direct verification of reconstruction, and higher-degree scalar examples including incomplete-beta inversion, and a three-wave example with Lambert-W powers, sigma/BA mode solutions and a rational change of time.
 
-The computational companion consists of eight self-contained Marimo notebooks, with executed HTML walkthroughs and symbolic and numerical tests.
+The computational companion consists of ten self-contained Marimo notebooks supporting the main paper and supplementary material, with executed HTML walkthroughs and symbolic and numerical tests.
 
 ## Contents
 
@@ -12,7 +12,8 @@ The computational companion consists of eight self-contained Marimo notebooks, w
 - `latex/main.pdf`: compiled manuscript snapshot.
 - `latex/references.bib`: bibliography.
 - `latex/figures/`: manuscript figures.
-- `code/`: eight self-contained Marimo notebooks; see the [notebook guide](code/README.md).
+- `supplementary/main.tex`, `supplementary/main.pdf`: independently buildable supplementary source and PDF, with its own bibliography and figures; see the [supplement guide](supplementary/README.md).
+- `code/`: self-contained Marimo notebooks; see the [notebook guide](code/README.md).
 - `code/exports/`: executed HTML walkthroughs readable without Python.
 - `tests/`: symbolic identities, exact examples, branch checks and independent numerical validation; see [verification scope](tests/README.md).
 - `requirements.txt`, `requirements-lock.txt`, `environment.json`: direct dependencies, the installed-package snapshot and tested environment.
@@ -27,11 +28,7 @@ To rebuild, install a LaTeX distribution providing `latexmk`, pdfLaTeX and Biber
 latexmk -interaction=nonstopmode -halt-on-error latex/main.tex
 ```
 
-The new output is `latex/build/main.pdf`; auxiliary files are also confined to `latex/build/`. To refresh the supplied snapshot after a successful build:
-
-```sh
-cp latex/build/main.pdf latex/main.pdf
-```
+The build writes the PDF directly to `latex/main.pdf`, and auxiliary files are confined to `latex/build/`.
 
 ## Computational companion
 

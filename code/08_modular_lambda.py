@@ -117,6 +117,30 @@ def modular_identity_checks():
                     mode_products=float(max(mode_errors)),darboux_halphen=float(max(dh_errors)))
 
 
+@app.function
+def modular_paper_figure(result):
+    """Monochrome figure for the paper: real parts of u_j and v_j, theta formulas and markers."""
+    with plt.rc_context({"font.size": 11, "axes.labelsize": 12, "legend.fontsize": 10,
+                         "pdf.fonttype": 42, "ps.fonttype": 42}):
+        fig,axes=plt.subplots(1,2,figsize=(7.1,2.8),constrained_layout=True)
+        times=result['times']
+        indices=np.linspace(0,len(times)-1,25,dtype=int)
+        for axis,offset,name,panel,where in [(axes[0],0,'u','(a)','lower right'),(axes[1],2,'v','(b)','upper right')]:
+            for j,(style,marker) in enumerate([('-','o'),('--','s')]):
+                axis.plot(times,result['exact'][:,j+offset].real,color='black',linestyle=style,
+                          linewidth=1.3,label=rf'${name}_{j+1}$')
+                axis.plot(times[indices],result['numeric'][indices,j+offset].real,color='black',
+                          linestyle='none',marker=marker,markersize=3.7,
+                          markerfacecolor='white',markeredgewidth=.8)
+            axis.set_xlabel(r'$\tau$')
+            axis.set_ylabel(rf'$\mathrm{{Re}}\,{name}_j$')
+            axis.set_title(panel,loc='left',fontsize=11)
+            axis.set_xlim(0,times[-1])
+            axis.grid(color='0.85',linewidth=.45)
+            axis.legend(frameon=False,loc=where)
+        return fig
+
+
 @app.cell
 def _():
     mo.md(r"""

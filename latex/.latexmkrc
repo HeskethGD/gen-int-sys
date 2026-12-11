@@ -1,5 +1,5 @@
 $pdf_mode = 1;
-$out_dir = 'build';
+$out_dir = '.';
 $aux_dir = 'build';
 $do_cd = 1;
 $pdflatex = 'pdflatex -synctex=1 %O %S';
