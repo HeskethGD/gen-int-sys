@@ -1,0 +1,77 @@
+% Bibliography presentation following the editor's OCNMP article template.
+\ProvidesFile{ocnmp.bbx}[2026/12/11 OCNMP bibliography style]
+\RequireBibliographyStyle{numeric}
+
+\DeclareNameAlias{default}{family-given}
+\DeclareNameAlias{sortname}{family-given}
+\renewcommand*{\revsdnamepunct}{}
+\renewcommand*{\bibinitperiod}{}
+\renewcommand*{\bibinitdelim}{\addspace}
+\DeclareDelimFormat{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat{finalnamedelim}{\addspace\bibstring{and}\space}
+\renewcommand*{\newunitpunct}{\addcomma\space}
+\renewcommand*{\bibfont}{\normalfont\normalsize}
+\AtBeginBibliography{\urlstyle{same}}
+
+\DeclareFieldFormat[article,online,booklet,misc]{title}{#1}
+\DeclareFieldFormat[book]{title}{\mkbibemph{#1}}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}\isdot}
+\DeclareFieldFormat{shortjournal}{\mkbibemph{#1}\isdot}
+\DeclareFieldFormat[article]{volume}{V.#1}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{doi}{%
+  \mkbibacro{DOI}\addcolon\space
+  \ifhyperref{\href{https://doi.org/#1}{\nolinkurl{#1}}}{\nolinkurl{#1}}}
+\DeclareFieldFormat{url}{\url{#1}}
+\DeclareFieldFormat{eprint:arxiv}{%
+  arXiv\addcolon\space
+  \ifhyperref{\href{https://arxiv.org/abs/#1}{\nolinkurl{#1}}}{\nolinkurl{#1}}}
+
+\newbibmacro*{ocnmp:author}{%
+  \ifnameundef{author}
+    {\ifnameundef{editor}{\printlist{organization}}{\printnames{editor}}}
+    {\printnames{author}}}
+
+% A single persistent link suffices for published work; preprints retain arXiv.
+\newbibmacro*{ocnmp:links}{%
+  \newunit\newblock
+  \ifentrytype{online}
+    {\iffieldundef{eprint}
+       {\iffieldundef{doi}{\printfield{url}}{\printfield{doi}}}
+       {\usebibmacro{eprint}}}
+    {\iffieldundef{doi}{\printfield{url}}{\printfield{doi}}}}
+
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ocnmp:author}\newunit
+  \printfield{title}\newunit
+  \iffieldundef{shortjournal}{\printfield{journaltitle}}{\printfield{shortjournal}}%
+  \newunit\printfield{year}%
+  \newunit\printfield{volume}%
+  \newunit\printfield{pages}%
+  \usebibmacro{ocnmp:links}\usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ocnmp:author}\newunit
+  \printfield{title}\newunit
+  \printfield{edition}%
+  \ifnameundef{author}{}{%
+    \ifnameundef{editor}{}{\newunit\printtext{Editor\addspace}\printnames{editor}}}%
+  \newunit\printlist{publisher}%
+  \newunit\printlist{location}%
+  \newunit\printfield{year}%
+  \usebibmacro{ocnmp:links}\usebibmacro{finentry}}
+
+\DeclareBibliographyDriver{online}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ocnmp:author}\newunit
+  \printfield{title}%
+  \ifnameundef{author}{}{\newunit\printlist{organization}}%
+  \newunit\printfield{note}%
+  \newunit\printfield{year}%
+  \usebibmacro{ocnmp:links}\usebibmacro{finentry}}
+
+\DeclareBibliographyAlias{misc}{online}
+\DeclareBibliographyAlias{booklet}{online}
+\endinput
